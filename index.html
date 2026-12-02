@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wanas | ونس — Never a stranger in Egypt</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0F3D3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    :root {
+      --teal: #0F3D3E;
+      --teal-dark: #092728;
+      --gold: #D4A338;
+      --gold-light: #F5E6C4;
+      --sand: #F7F4EE;
+      --card: #FFFFFF;
+      --text: #1A2424;
+      --muted: #5F6F6F;
+      --border: #E2DDD2;
+      --danger: #C92A2A;
+      --success: #1B7A43;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 61, 62, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background: #111818;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .phone-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--sand);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    }
+    header.app-header {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      color: #fff;
+      padding: 14px 14px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #E5B84B, #B8861E);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal-dark); font-weight: 900; font-size: 18px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .brand-tag { font-size: 11px; color: var(--gold-light); opacity: 0.95; }
+    .header-controls { display: flex; align-items: center; gap: 6px; }
+    .pill-btn, .pill-select {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; border-radius: 999px; padding: 5px 9px;
+      font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .pill-select option { color: #111; background: #fff; }
+    .sos-btn {
+      background: var(--danger); border: none; color: #fff;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    main#app-main {
+      flex: 1; padding: 14px 14px 96px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .welcome-card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 14px; box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .welcome-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .welcome-name { font-size: 16px; font-weight: 800; color: var(--teal); }
+    .welcome-sub { font-size: 12px; color: var(--muted); }
+    .search-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--sand);
+      font-size: 13px; outline: none; color: var(--text);
+    }
+    .quick-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .quick-chip {
+      background: var(--teal); color: #fff; border: none; border-radius: 12px;
+      padding: 9px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .quick-chip.gold { background: var(--gold); color: var(--teal-dark); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--teal-dark); }
+    .back-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--teal);
+      border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .service-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 11px; box-shadow: var(--shadow); cursor: pointer;
+      display: flex; flex-direction: column; gap: 7px; text-align: start;
+    }
+    .service-tile:active { transform: scale(0.98); }
+    .tile-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--gold-light); color: var(--teal-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tile-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .tile-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sub-tabs.two { grid-template-columns: repeat(2, 1fr); }
+    .sub-tab-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 11px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sub-tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 14px; font-weight: 800; color: var(--teal-dark); }
+    .card-meta { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .price-badge {
+      background: var(--gold-light); color: var(--teal-dark);
+      font-weight: 800; font-size: 12px; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-primary {
+      background: var(--teal); color: #fff; border: none; border-radius: 11px;
+      padding: 9px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; flex: 1;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--teal-dark); border: none; border-radius: 11px;
+      padding: 9px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; flex: 1;
+    }
+    .btn-secondary {
+      background: var(--sand); color: var(--teal-dark); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--teal-dark); }
+    .field-input {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 13px; background: #fff; color: var(--text); width: 100%;
+    }
+    .tabs-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-pill {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .map-frame { width: 100%; height: 240px; border: 0; border-radius: 14px; background: #e5e3df; }
+    .qr-box {
+      background: var(--sand); border: 1px dashed var(--teal); border-radius: 12px;
+      padding: 12px; text-align: center; font-family: monospace; font-size: 12px; white-space: pre-line;
+    }
+    .check-item {
+      width: 100%; text-align: start;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--sand); cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text);
+    }
+    .check-item.checked {
+      background: #EEF7F7; border-color: var(--teal); color: var(--teal-dark);
+    }
+    .pay-choice-btn {
+      width: 100%; text-align: start; background: var(--sand);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text);
+    }
+    .pay-choice-btn.active {
+      background: #EEF7F7; border-color: var(--teal); color: var(--teal-dark);
+    }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 460px;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px 10px; z-index: 60; box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      background: none; border: none; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; position: relative;
+    }
+    .nav-item.active { color: var(--teal); }
+    .nav-center {
+      background: var(--teal); color: #fff; width: 46px; height: 46px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: -16px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(15,61,62,0.3);
+    }
+    .badge-count {
+      position: absolute; top: -2px; right: 22%;
+      background: var(--gold); color: var(--teal-dark);
+      font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px; background: #fff;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 18px 16px 24px; display: flex; flex-direction: column;
+      gap: 11px; max-height: 88vh; overflow-y: auto;
+    }
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--teal-dark); color: #fff; padding: 9px 16px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 200;
+      display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+    .pin-screen {
+      position: fixed; inset: 0; background: var(--teal-dark); color: #fff;
+      z-index: 300; display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; gap: 14px;
+    }
+    .pin-screen.open { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="brand-logo">W</div>
+          <div>
+            <div class="brand-title" data-i18n="appTitle">Wanas | ونس</div>
+            <div class="brand-tag" data-i18n="tagline">Never a stranger in Egypt</div>
+          </div>
+        </div>
+        <div class="header-controls">
+          <select id="lang-select" class="pill-select" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+            <option value="zh">中文</option>
+            <option value="it">Italiano</option>
+          </select>
+          <button id="currency-btn" class="pill-btn" data-action="toggle-currency">EGP</button>
+          <button class="sos-btn" data-action="sos">126</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span data-i18n="navHome">الرئيسية</span>
+      </button>
+      <button class="nav-item" data-nav="maps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+        <span data-i18n="navMaps">الخرائط</span>
+      </button>
+      <button class="nav-item" data-nav="translator">
+        <div class="nav-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        </div>
+        <span data-i18n="navTrans">مترجم AI</span>
+      </button>
+      <button class="nav-item" data-nav="bookings">
+        <span class="badge-count" id="bookings-badge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+        <span data-i18n="navBookings">حجوزاتي</span>
+      </button>
+      <button class="nav-item" data-nav="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="navAccount">حسابي</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- نافذة الدفع والحجز الموحدة -->
+  <div class="modal-backdrop" id="pay-modal">
+    <div class="modal-sheet">
+      <div class="card-row">
+        <strong id="modal-title" style="font-size:15px;color:var(--teal-dark);" data-i18n="confirmBooking">تأكيد الحجز والدفع</strong>
+        <button class="btn-secondary" data-action="close-modal">✕</button>
+      </div>
+      <div id="modal-details" class="card-meta" style="font-weight:700;color:var(--teal);"></div>
+      <div id="modal-extra-fields"></div>
+      <div class="field-group">
+        <label class="field-label" data-i18n="choosePay">اختر وسيلة الدفع (Wanas Pay)</label>
+        <div id="modal-pay-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div id="modal-pay-note" class="card-meta" style="background:var(--sand);padding:8px 10px;border-radius:10px;color:var(--teal-dark);font-weight:700;"></div>
+      <button class="btn-primary" data-action="confirm-payment" data-i18n="confirmPayBtn">تأكيد الدفع وإصدار الإيصال</button>
+    </div>
+  </div>
+
+  <!-- شاشة قفل الحماية الشخصي -->
+  <div class="pin-screen" id="pin-screen">
+    <div class="brand-logo" style="width:56px;height:56px;font-size:24px;">W</div>
+    <h2 data-i18n="pinTitle">Wanas | ونس — قفل الحماية</h2>
+    <p style="font-size:13px;opacity:0.85;" data-i18n="pinHint">أدخل رمز PIN الشخصي (الافتراضي: 1234)</p>
+    <input type="password" id="pin-input" maxlength="4" class="field-input" style="text-align:center;font-size:20px;letter-spacing:8px;width:180px;" placeholder="••••" />
+    <button class="btn-gold" style="width:180px;flex:none;" data-action="unlock-pin" data-i18n="unlockBtn">فتح التطبيق</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const EXCHANGE_RATE = 50.5;
+
+      const LANG_PACK = {
+        ar: {
+          dir: "rtl",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `أهلاً بك في ونس، ${n}!`,
+          sub: "عمرك ما هتحس إنك غريب في مصر",
+          search: "ابحث عن معلم، فندق، مطعم، قطار...",
+          wallet: "الدفع والمحافظ",
+          services: "خدمات ونس في مصر",
+          quickTrans: "مترجم AI صوتي",
+          quickMaps: "خرائط Google",
+          quickEsim: "شريحة eSIM",
+          navHome: "الرئيسية",
+          navMaps: "الخرائط",
+          navTrans: "مترجم AI",
+          navBookings: "حجوزاتي",
+          navAccount: "حسابي",
+          back: "رجوع",
+          book: "احجز الآن",
+          showMap: "على الخريطة",
+          confirmBooking: "تأكيد الحجز والدفع",
+          choosePay: "اختر وسيلة الدفع (Wanas Pay)",
+          confirmPayBtn: "تأكيد الدفع وإصدار الإيصال",
+          pinTitle: "Wanas | ونس — قفل الحماية",
+          pinHint: "أدخل رمز PIN الشخصي (الافتراضي: 1234)",
+          unlockBtn: "فتح التطبيق",
+          paidToast: "تم الدفع وتأكيد الحجز بنجاح!",
+          sosToast: "تم تجهيز اتصال شرطة السياحة المصرية: 126",
+          pickupLabel: "نقطة الانطلاق",
+          dropoffLabel: "الوجهة",
+          pickupDefault: "مطار القاهرة الدولي (صالة 3)",
+          dropoffDefault: "وسط البلد / ميدان التحرير",
+          cartTitle: "سلة الطلبات",
+          clearCart: "إفراغ",
+          courierTitle: "مندوب توصيل السوبرماركت والصيدليات",
+          courierFeeLabel: "رسوم المندوب",
+          hotelNotesLabel: "اسم الفندق ورقم الغرفة أو ملاحظات",
+          hotelNotesPh: "مثال: فندق رمسيس هيلتون — مياه ومضاد شمس...",
+          aiTransTitle: "المترجم الصوتي الذكي (AI Voice)",
+          aiTransPh: "اكتب أو اضغط محاكاة صوتية للترجمة الفورية...",
+          aiTransBtn: "ترجم الآن",
+          voiceSimBtn: "محاكاة صوتية",
+          interpTitle: "استئجار مترجم ومرافق شخصي (4 ساعات)",
+          interpSub: "القاهرة، الجيزة، الأقصر، أسوان، شرم الشيخ، الغردقة",
+          interpCityPh: "المدينة أو المنطقة المطلوبة",
+          mapTitle: "خرائط Google والأوفلاين",
+          openGmaps: "فتح الاتجاهات في Google Maps",
+          offlineTitle: "حزم الخرائط المحفوظة أوفلاين",
+          offlineSub: "معالم، طرق، مطاعم، فنادق وكافيهات بدون إنترنت",
+          addOfflineBtn: "+ تحميل خريطة البحر الأحمر أوفلاين (110 MB)",
+          walletBalLabel: "رصيد محفظة ونس (Wanas Wallet)",
+          topupBtn: "+ شحن المحفظة 1,000 ج.م",
+          linkedCardsLabel: "البطاقات المربوطة والدفع عبر الهاتف",
+          nfcInfo: "Apple Pay / Google Pay — دفع لاتلامسي عبر الهاتف (NFC)",
+          ewalletInfo: "المحافظ الإلكترونية المصرية (Vodafone Cash / InstaPay)",
+          last4Ph: "آخر 4 أرقام للفيزا",
+          linkVisaBtn: "+ ربط Visa",
+          noBookings: "لا توجد حجوزات حتى الآن. اختر أي خدمة للبدء.",
+          paymentMethodPrefix: "وسيلة الدفع",
+          usernameLabel: "اسم المستخدم",
+          passportLabel: "رقم جواز السفر",
+          licenseLabel: "رقم رخصة القيادة الدولية",
+          saveBtn: "حفظ البيانات",
+          lockNowBtn: "قفل الآن",
+          pinStatusOn: "قفل PIN مفعّل",
+          pinStatusOff: "قفل PIN متوقف",
+          togglePinOn: "تفعيل قفل PIN",
+          togglePinOff: "إيقاف قفل PIN",
+          wrongPin: "رمز PIN غير صحيح",
+          savedToast: "تم حفظ البيانات بنجاح",
+          srv: {
+            mobility: ["المواصلات والقطارات والسيارات", "توصيل أوبر، قطارات تالجو، وتأجير بالباسبور"],
+            explore: ["المعالم والجولات الترفيهية", "تذاكر الأهرامات والمتحف الكبير، سفاري وغوص"],
+            food: ["الأكل والشرب والتوصيل", "مطاعم وكافيهات حقيقية + سوبرماركت وصيدليات"],
+            hotels: ["حجز الفنادق والمنتجعات", "فنادق القاهرة والأقصر وأسوان بأسعار حقيقية"],
+            esim: ["شريحة الجوال eSIM", "شراء وتفعيل فوري بالباسبور ورمز QR"],
+            translator: ["المترجم AI والمترجم البشري", "ترجمة صوتية ثنائية + استئجار مترجم مرافق"],
+            maps: ["خرائط Google والأوفلاين", "المعالم والطرق والمطاعم والفنادق والكافيهات"],
+            souvenirs: ["محلات الهدايا والسوڤونيرز", "هدايا فرعونية وعطور مصرية بأسعار ثابتة"],
+            wallet: ["الدفع والبطاقات والمحافظ", "Visa، Apple Pay، Google Pay ومحافظ إلكترونية"]
+          },
+          tabs: {
+            rides: "توصيل (أوبر)",
+            trains: "قطارات تالجو",
+            cars: "تأجير سيارات",
+            landmarks: "المعالم والتذاكر",
+            tours: "سفاري وغوص",
+            restaurants: "مطاعم وكافيهات",
+            delivery: "سوبرماركت وصيدليات"
+          },
+          payDesc: {
+            "Visa": "دفع فوري عبر بطاقة الفيزا المربوطة بحسابك.",
+            "Apple Pay": "دفع لاتلامسي عبر الهاتف باستخدام Apple Pay.",
+            "Google Pay": "دفع لاتلامسي عبر الهاتف باستخدام Google Pay.",
+            "E-Wallet": "دفع عبر المحافظ الإلكترونية (فودافون كاش / InstaPay).",
+            "Wallet": "خصم مباشر من رصيد محفظة ونس."
+          }
+        },
+        en: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `Welcome to Wanas, ${n}!`,
+          sub: "Never a stranger in Egypt",
+          search: "Search landmarks, hotels, food, trains...",
+          wallet: "Pay & Wallets",
+          services: "Wanas Services in Egypt",
+          quickTrans: "AI Voice",
+          quickMaps: "Google Maps",
+          quickEsim: "eSIM Card",
+          navHome: "Home",
+          navMaps: "Maps",
+          navTrans: "AI Voice",
+          navBookings: "Bookings",
+          navAccount: "Account",
+          back: "Back",
+          book: "Book Now",
+          showMap: "On Map",
+          confirmBooking: "Confirm Booking & Payment",
+          choosePay: "Choose Payment Method (Wanas Pay)",
+          confirmPayBtn: "Confirm Payment & Issue Receipt",
+          pinTitle: "Wanas | Security Lock",
+          pinHint: "Enter personal PIN (Default: 1234)",
+          unlockBtn: "Unlock App",
+          paidToast: "Payment & booking confirmed!",
+          sosToast: "Tourist Police hotline ready: 126",
+          pickupLabel: "Pickup Point",
+          dropoffLabel: "Destination",
+          pickupDefault: "Cairo International Airport (T3)",
+          dropoffDefault: "Downtown Cairo / Tahrir",
+          cartTitle: "Order Cart",
+          clearCart: "Clear",
+          courierTitle: "Supermarket & Pharmacy Courier",
+          courierFeeLabel: "Courier Fee",
+          hotelNotesLabel: "Hotel name, room number or notes",
+          hotelNotesPh: "e.g. Ramses Hilton — water & sunscreen...",
+          aiTransTitle: "Two-Way AI Voice Translator",
+          aiTransPh: "Type or simulate voice for instant translation...",
+          aiTransBtn: "Translate Now",
+          voiceSimBtn: "Voice Sim",
+          interpTitle: "Hire a Human Interpreter & Guide (4h)",
+          interpSub: "Cairo, Giza, Luxor, Aswan, Sharm El Sheikh, Hurghada",
+          interpCityPh: "City or district",
+          mapTitle: "Google Maps & Offline",
+          openGmaps: "Open Directions in Google Maps",
+          offlineTitle: "Saved Offline Map Packs",
+          offlineSub: "Landmarks, roads, restaurants, hotels & cafes offline",
+          addOfflineBtn: "+ Download Red Sea Offline Pack (110 MB)",
+          walletBalLabel: "Wanas Wallet Balance",
+          topupBtn: "+ Top Up 1,000 EGP",
+          linkedCardsLabel: "Linked Cards & Phone Payments",
+          nfcInfo: "Apple Pay / Google Pay — Contactless phone payment (NFC)",
+          ewalletInfo: "Egyptian E-Wallets (Vodafone Cash / InstaPay)",
+          last4Ph: "Visa last 4 digits",
+          linkVisaBtn: "+ Link Visa",
+          noBookings: "No bookings yet. Pick any service to start.",
+          paymentMethodPrefix: "Payment Method",
+          usernameLabel: "Username",
+          passportLabel: "Passport Number",
+          licenseLabel: "International Driving License",
+          saveBtn: "Save Details",
+          lockNowBtn: "Lock Now",
+          pinStatusOn: "PIN Lock Enabled",
+          pinStatusOff: "PIN Lock Disabled",
+          togglePinOn: "Enable PIN Lock",
+          togglePinOff: "Disable PIN Lock",
+          wrongPin: "Incorrect PIN code",
+          savedToast: "Details saved successfully",
+          srv: {
+            mobility: ["Rides, Trains & Car Rental", "Ride-hailing, Talgo trains & passport car rental"],
+            explore: ["Landmarks & Experiences", "Pyramids, GEM tickets, safari & diving tours"],
+            food: ["Food, Drinks & Delivery", "Real restaurants & cafes + market & pharmacy"],
+            hotels: ["Hotels & Resorts", "Cairo, Luxor & Aswan hotels with real rates"],
+            esim: ["Mobile eSIM Card", "Instant passport activation & QR code"],
+            translator: ["AI Translator & Human Guide", "Two-way AI voice + hire a human interpreter"],
+            maps: ["Google Maps & Offline", "Landmarks, roads, restaurants, hotels & cafes"],
+            souvenirs: ["Souvenir & Gift Shops", "Pharaonic gifts & Egyptian oils at fixed prices"],
+            wallet: ["Payments, Cards & Wallets", "Visa, Apple Pay, Google Pay & e-wallets"]
+          },
+          tabs: {
+            rides: "Rides",
+            trains: "Trains",
+            cars: "Car Rental",
+            landmarks: "Landmarks",
+            tours: "Safari & Diving",
+            restaurants: "Restaurants & Cafes",
+            delivery: "Market & Pharmacy"
+          },
+          payDesc: {
+            "Visa": "Instant charge using your linked Visa card.",
+            "Apple Pay": "Contactless phone payment via Apple Pay.",
+            "Google Pay": "Contactless phone payment via Google Pay.",
+            "E-Wallet": "Pay via local e-wallets (Vodafone Cash / InstaPay).",
+            "Wallet": "Direct deduction from your Wanas Wallet balance."
+          }
+        },
+        fr: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `Bienvenue sur Wanas, ${n} !`,
+          sub: "Jamais un étranger en Égypte",
+          search: "Rechercher monuments, hôtels, trains...",
+          wallet: "Paiement",
+          services: "Services Wanas en Égypte",
+          quickTrans: "Traducteur IA",
+          quickMaps: "Google Maps",
+          quickEsim: "Carte eSIM",
+          navHome: "Accueil",
+          navMaps: "Cartes",
+          navTrans: "Traducteur",
+          navBookings: "Réservations",
+          navAccount: "Compte",
+          back: "Retour",
+          book: "Réserver",
+          showMap: "Sur la carte",
+          confirmBooking: "Confirmer réservation et paiement",
+          choosePay: "Choisir un mode de paiement (Wanas Pay)",
+          confirmPayBtn: "Confirmer et générer le reçu",
+          pinTitle: "Wanas | Verrouillage",
+          pinHint: "Entrez le code PIN (Par défaut : 1234)",
+          unlockBtn: "Déverrouiller",
+          paidToast: "Paiement et réservation confirmés !",
+          sosToast: "Police touristique : 126",
+          pickupLabel: "Point de départ",
+          dropoffLabel: "Destination",
+          pickupDefault: "Aéroport du Caire (Terminal 3)",
+          dropoffDefault: "Centre-ville / Place Tahrir",
+          cartTitle: "Panier de commande",
+          clearCart: "Vider",
+          courierTitle: "Livraison Supermarché & Pharmacie",
+          courierFeeLabel: "Frais de livraison",
+          hotelNotesLabel: "Nom de l'hôtel, chambre ou notes",
+          hotelNotesPh: "ex. Ramses Hilton — eau et crème solaire...",
+          aiTransTitle: "Traducteur Vocal IA Bidirectionnel",
+          aiTransPh: "Écrivez ou simulez la voix pour traduire...",
+          aiTransBtn: "Traduire",
+          voiceSimBtn: "Simulation vocale",
+          interpTitle: "Louer un interprète et guide (4h)",
+          interpSub: "Le Caire, Gizeh, Louxor, Assouan, Charm el-Cheikh, Hourghada",
+          interpCityPh: "Ville ou quartier",
+          mapTitle: "Google Maps & Hors ligne",
+          openGmaps: "Ouvrir l'itinéraire dans Google Maps",
+          offlineTitle: "Cartes enregistrées hors ligne",
+          offlineSub: "Monuments, routes, restaurants, hôtels et cafés",
+          addOfflineBtn: "+ Télécharger carte Mer Rouge hors ligne (110 MB)",
+          walletBalLabel: "Solde Wanas Wallet",
+          topupBtn: "+ Recharger 1,000 EGP",
+          linkedCardsLabel: "Cartes liées et paiement mobile",
+          nfcInfo: "Apple Pay / Google Pay — Paiement sans contact (NFC)",
+          ewalletInfo: "Portefeuilles électroniques (Vodafone Cash / InstaPay)",
+          last4Ph: "4 derniers chiffres Visa",
+          linkVisaBtn: "+ Lier Visa",
+          noBookings: "Aucune réservation pour l'instant.",
+          paymentMethodPrefix: "Mode de paiement",
+          usernameLabel: "Nom d'utilisateur",
+          passportLabel: "Numéro de passeport",
+          licenseLabel: "Permis de conduire international",
+          saveBtn: "Enregistrer",
+          lockNowBtn: "Verrouiller",
+          pinStatusOn: "Code PIN activé",
+          pinStatusOff: "Code PIN désactivé",
+          togglePinOn: "Activer le PIN",
+          togglePinOff: "Désactiver le PIN",
+          wrongPin: "Code PIN incorrect",
+          savedToast: "Informations enregistrées",
+          srv: {
+            mobility: ["Transports, Trains & Location", "VTC, trains Talgo et location avec passeport"],
+            explore: ["Monuments & Excursions", "Pyramides, GEM, safari et plongée"],
+            food: ["Repas, Cafés & Livraison", "Restaurants & cafés + supermarché et pharmacie"],
+            hotels: ["Hôtels & Resorts", "Le Caire, Louxor et Assouan aux vrais tarifs"],
+            esim: ["Carte eSIM Mobile", "Activation passeport et QR code instantané"],
+            translator: ["Traducteur IA & Interprète", "Voix IA bidirectionnelle + guide interprète"],
+            maps: ["Google Maps & Hors ligne", "Monuments, routes, hôtels, restos et cafés"],
+            souvenirs: ["Boutiques Souvenirs & Cadeaux", "Papyrus, parfums et artisanat à prix fixe"],
+            wallet: ["Paiements, Cartes & Portefeuilles", "Visa, Apple Pay, Google Pay et e-wallets"]
+          },
+          tabs: {
+            rides: "Trajets",
+            trains: "Trains",
+            cars: "Voitures",
+            landmarks: "Monuments",
+            tours: "Safari & Plongée",
+            restaurants: "Restaurants & Cafés",
+            delivery: "Courses & Pharmacie"
+          },
+          payDesc: {
+            "Visa": "Paiement immédiat par carte Visa enregistrée.",
+            "Apple Pay": "Paiement mobile sans contact avec Apple Pay.",
+            "Google Pay": "Paiement mobile sans contact avec Google Pay.",
+            "E-Wallet": "Portefeuilles électroniques (Vodafone Cash / InstaPay).",
+            "Wallet": "Débit direct sur votre solde Wanas Wallet."
+          }
+        },
+        de: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `Willkommen bei Wanas, ${n}!`,
+          sub: "Niemals ein Fremder in Ägypten",
+          search: "Sehenswürdigkeiten, Hotels, Züge suchen...",
+          wallet: "Zahlung",
+          services: "Wanas Dienste in Ägypten",
+          quickTrans: "KI-Sprache",
+          quickMaps: "Google Maps",
+          quickEsim: "eSIM-Karte",
+          navHome: "Start",
+          navMaps: "Karten",
+          navTrans: "KI-Übersetzer",
+          navBookings: "Buchungen",
+          navAccount: "Konto",
+          back: "Zurück",
+          book: "Buchen",
+          showMap: "Auf Karte",
+          confirmBooking: "Buchung & Zahlung bestätigen",
+          choosePay: "Zahlungsmethode wählen (Wanas Pay)",
+          confirmPayBtn: "Zahlung bestätigen & Beleg erstellen",
+          pinTitle: "Wanas | Schutzsperre",
+          pinHint: "PIN eingeben (Standard: 1234)",
+          unlockBtn: "Entsperren",
+          paidToast: "Zahlung und Buchung bestätigt!",
+          sosToast: "Touristenpolizei-Notruf: 126",
+          pickupLabel: "Abholort",
+          dropoffLabel: "Zielort",
+          pickupDefault: "Flughafen Kairo (Terminal 3)",
+          dropoffDefault: "Kairo Innenstadt / Tahrir",
+          cartTitle: "Bestellkorb",
+          clearCart: "Leeren",
+          courierTitle: "Supermarkt- & Apotheken-Kurier",
+          courierFeeLabel: "Kuriergebühr",
+          hotelNotesLabel: "Hotelname, Zimmernummer oder Hinweise",
+          hotelNotesPh: "z. B. Ramses Hilton — Wasser & Sonnenschutz...",
+          aiTransTitle: "Zwei-Wege-KI-Sprachübersetzer",
+          aiTransPh: "Text eingeben oder Sprache simulieren...",
+          aiTransBtn: "Übersetzen",
+          voiceSimBtn: "Sprachsimulation",
+          interpTitle: "Dolmetscher & Begleiter buchen (4 Std.)",
+          interpSub: "Kairo, Gizeh, Luxor, Assuan, Scharm asch-Schaich, Hurghada",
+          interpCityPh: "Stadt oder Stadtteil",
+          mapTitle: "Google Maps & Offline",
+          openGmaps: "Route in Google Maps öffnen",
+          offlineTitle: "Gespeicherte Offline-Karten",
+          offlineSub: "Sehenswürdigkeiten, Straßen, Restaurants, Hotels & Cafés",
+          addOfflineBtn: "+ Rotes Meer Offline-Paket laden (110 MB)",
+          walletBalLabel: "Wanas Wallet Guthaben",
+          topupBtn: "+ 1.000 EGP aufladen",
+          linkedCardsLabel: "Verknüpfte Karten & Handy-Zahlung",
+          nfcInfo: "Apple Pay / Google Pay — Kontaktloses Bezahlen (NFC)",
+          ewalletInfo: "E-Wallets (Vodafone Cash / InstaPay)",
+          last4Ph: "Letzte 4 Ziffern Visa",
+          linkVisaBtn: "+ Visa verknüpfen",
+          noBookings: "Noch keine Buchungen vorhanden.",
+          paymentMethodPrefix: "Zahlungsmethode",
+          usernameLabel: "Benutzername",
+          passportLabel: "Reisepassnummer",
+          licenseLabel: "Internationaler Führerschein",
+          saveBtn: "Speichern",
+          lockNowBtn: "Jetzt sperren",
+          pinStatusOn: "PIN-Sperre aktiv",
+          pinStatusOff: "PIN-Sperre aus",
+          togglePinOn: "PIN aktivieren",
+          togglePinOff: "PIN deaktivieren",
+          wrongPin: "Falscher PIN-Code",
+          savedToast: "Daten gespeichert",
+          srv: {
+            mobility: ["Fahrten, Züge & Mietwagen", "Fahrdienste, Talgo-Züge & Mietwagen mit Pass"],
+            explore: ["Sehenswürdigkeiten & Touren", "Pyramiden, GEM-Tickets, Safari & Tauchen"],
+            food: ["Essen, Trinken & Lieferung", "Restaurants & Cafés + Supermarkt & Apotheke"],
+            hotels: ["Hotels & Resorts", "Kairo, Luxor & Assuan zu echten Preisen"],
+            esim: ["Mobile eSIM-Karte", "Sofortige Aktivierung per Pass & QR-Code"],
+            translator: ["KI-Übersetzer & Dolmetscher", "Zwei-Wege-KI-Sprache + persönlicher Dolmetscher"],
+            maps: ["Google Maps & Offline", "Sehenswürdigkeiten, Straßen, Hotels, Restaurants & Cafés"],
+            souvenirs: ["Souvenir- & Geschenkshops", "Papyrus, Öle & Kunsthandwerk zu Festpreisen"],
+            wallet: ["Zahlungen, Karten & Wallets", "Visa, Apple Pay, Google Pay & E-Wallets"]
+          },
+          tabs: {
+            rides: "Fahrten",
+            trains: "Züge",
+            cars: "Mietwagen",
+            landmarks: "Sehenswürdigkeiten",
+            tours: "Safari & Tauchen",
+            restaurants: "Restaurants & Cafés",
+            delivery: "Markt & Apotheke"
+          },
+          payDesc: {
+            "Visa": "Sofortige Abbuchung über Ihre verknüpfte Visa-Karte.",
+            "Apple Pay": "Kontaktloses Bezahlen per Apple Pay.",
+            "Google Pay": "Kontaktloses Bezahlen per Google Pay.",
+            "E-Wallet": "Zahlung über E-Wallets (Vodafone Cash / InstaPay).",
+            "Wallet": "Direkte Abbuchung von Ihrem Wanas Wallet Guthaben."
+          }
+        },
+        es: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `¡Bienvenido a Wanas, ${n}!`,
+          sub: "Nunca un extraño en Egipto",
+          search: "Buscar monumentos, hoteles, trenes...",
+          wallet: "Pagos",
+          services: "Servicios Wanas en Egipto",
+          quickTrans: "Voz IA",
+          quickMaps: "Google Maps",
+          quickEsim: "Tarjeta eSIM",
+          navHome: "Inicio",
+          navMaps: "Mapas",
+          navTrans: "Traductor IA",
+          navBookings: "Reservas",
+          navAccount: "Cuenta",
+          back: "Volver",
+          book: "Reservar",
+          showMap: "En mapa",
+          confirmBooking: "Confirmar reserva y pago",
+          choosePay: "Elige método de pago (Wanas Pay)",
+          confirmPayBtn: "Confirmar pago y emitir recibo",
+          pinTitle: "Wanas | Bloqueo",
+          pinHint: "Ingresa tu PIN (Predeterminado: 1234)",
+          unlockBtn: "Desbloquear",
+          paidToast: "¡Pago y reserva confirmados!",
+          sosToast: "Policía turística: 126",
+          pickupLabel: "Punto de recogida",
+          dropoffLabel: "Destino",
+          pickupDefault: "Aeropuerto de El Cairo (T3)",
+          dropoffDefault: "Centro de El Cairo / Tahrir",
+          cartTitle: "Carrito de pedido",
+          clearCart: "Vaciar",
+          courierTitle: "Reparto de Supermercado y Farmacia",
+          courierFeeLabel: "Tarifa de envío",
+          hotelNotesLabel: "Nombre del hotel, habitación o notas",
+          hotelNotesPh: "ej. Ramses Hilton — agua y protector solar...",
+          aiTransTitle: "Traductor de Voz IA Bidireccional",
+          aiTransPh: "Escribe o simula voz para traducir...",
+          aiTransBtn: "Traducir",
+          voiceSimBtn: "Simular voz",
+          interpTitle: "Contratar intérprete y guía (4h)",
+          interpSub: "El Cairo, Guiza, Luxor, Asuán, Sharm el-Sheij, Hurgada",
+          interpCityPh: "Ciudad o zona",
+          mapTitle: "Google Maps y Sin conexión",
+          openGmaps: "Abrir rutas en Google Maps",
+          offlineTitle: "Mapas guardados sin conexión",
+          offlineSub: "Monumentos, rutas, restaurantes, hoteles y cafés",
+          addOfflineBtn: "+ Descargar mapa Mar Rojo sin conexión (110 MB)",
+          walletBalLabel: "Saldo de Wanas Wallet",
+          topupBtn: "+ Recargar 1,000 EGP",
+          linkedCardsLabel: "Tarjetas vinculadas y pago móvil",
+          nfcInfo: "Apple Pay / Google Pay — Pago contactless por móvil (NFC)",
+          ewalletInfo: "Billeteras electrónicas (Vodafone Cash / InstaPay)",
+          last4Ph: "Últimos 4 dígitos Visa",
+          linkVisaBtn: "+ Vincular Visa",
+          noBookings: "Aún no hay reservas.",
+          paymentMethodPrefix: "Método de pago",
+          usernameLabel: "Nombre de usuario",
+          passportLabel: "Número de pasaporte",
+          licenseLabel: "Licencia de conducir internacional",
+          saveBtn: "Guardar",
+          lockNowBtn: "Bloquear",
+          pinStatusOn: "PIN activado",
+          pinStatusOff: "PIN desactivado",
+          togglePinOn: "Activar PIN",
+          togglePinOff: "Desactivar PIN",
+          wrongPin: "Código PIN incorrecto",
+          savedToast: "Datos guardados",
+          srv: {
+            mobility: ["Traslados, Trenes y Autos", "Viajes, trenes Talgo y alquiler con pasaporte"],
+            explore: ["Monumentos y Tours", "Pirámides, GEM, safari y buceo"],
+            food: ["Comida, Bebidas y Envío", "Restaurantes y cafés + supermercado y farmacia"],
+            hotels: ["Hoteles y Resorts", "El Cairo, Luxor y Asuán a tarifas reales"],
+            esim: ["Tarjeta eSIM Móvil", "Activación con pasaporte y código QR"],
+            translator: ["Traductor IA e Intérprete", "Voz IA bidireccional + intérprete humano"],
+            maps: ["Google Maps y Sin conexión", "Monumentos, rutas, hoteles, comida y cafés"],
+            souvenirs: ["Tiendas de Recuerdos", "Papiro, esencias y artesanía a precio fijo"],
+            wallet: ["Pagos, Tarjetas y Billeteras", "Visa, Apple Pay, Google Pay y e-wallets"]
+          },
+          tabs: {
+            rides: "Traslados",
+            trains: "Trenes",
+            cars: "Alquiler autos",
+            landmarks: "Monumentos",
+            tours: "Safari y Buceo",
+            restaurants: "Restaurantes y Cafés",
+            delivery: "Mercado y Farmacia"
+          },
+          payDesc: {
+            "Visa": "Cargo inmediato con tu tarjeta Visa vinculada.",
+            "Apple Pay": "Pago móvil contactless con Apple Pay.",
+            "Google Pay": "Pago móvil contactless con Google Pay.",
+            "E-Wallet": "Pago mediante billeteras (Vodafone Cash / InstaPay).",
+            "Wallet": "Descuento directo de tu saldo en Wanas Wallet."
+          }
+        },
+        ru: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `Добро пожаловать в Wanas, ${n}!`,
+          sub: "Вы никогда не будете чужим в Египте",
+          search: "Поиск мест, отелей, поездов...",
+          wallet: "Оплата",
+          services: "Сервисы Wanas в Египте",
+          quickTrans: "ИИ Голос",
+          quickMaps: "Google Карты",
+          quickEsim: "eSIM карта",
+          navHome: "Главная",
+          navMaps: "Карты",
+          navTrans: "ИИ Перевод",
+          navBookings: "Брони",
+          navAccount: "Аккаунт",
+          back: "Назад",
+          book: "Заказать",
+          showMap: "На карте",
+          confirmBooking: "Подтверждение брони и оплаты",
+          choosePay: "Выберите способ оплаты (Wanas Pay)",
+          confirmPayBtn: "Подтвердить оплату и чек",
+          pinTitle: "Wanas | Блокировка",
+          pinHint: "Введите PIN-код (По умолчанию: 1234)",
+          unlockBtn: "Открыть",
+          paidToast: "Оплата и бронь подтверждены!",
+          sosToast: "Туристическая полиция: 126",
+          pickupLabel: "Точка подачи",
+          dropoffLabel: "Пункт назначения",
+          pickupDefault: "Аэропорт Каира (Терминал 3)",
+          dropoffDefault: "Центр Каира / Тахрир",
+          cartTitle: "Корзина заказа",
+          clearCart: "Очистить",
+          courierTitle: "Доставка из супермаркета и аптеки",
+          courierFeeLabel: "Стоимость доставки",
+          hotelNotesLabel: "Отель, номер комнаты или примечания",
+          hotelNotesPh: "напр. Ramses Hilton — вода и крем от загара...",
+          aiTransTitle: "Двусторонний ИИ-переводчик речи",
+          aiTransPh: "Введите текст или симулируйте голос...",
+          aiTransBtn: "Перевести",
+          voiceSimBtn: "Голос",
+          interpTitle: "Нанять переводчика и гида (4 ч)",
+          interpSub: "Каир, Гиза, Луксор, Асуан, Шарм-эль-Шейх, Хургада",
+          interpCityPh: "Город или район",
+          mapTitle: "Google Карты и Офлайн",
+          openGmaps: "Открыть маршрут в Google Картах",
+          offlineTitle: "Сохраненные офлайн-карты",
+          offlineSub: "Достопримечательности, дороги, рестораны, отели и кафе",
+          addOfflineBtn: "+ Скачать карту Красного моря офлайн (110 MB)",
+          walletBalLabel: "Баланс Wanas Wallet",
+          topupBtn: "+ Пополнить на 1,000 EGP",
+          linkedCardsLabel: "Привязанные карты и оплата телефоном",
+          nfcInfo: "Apple Pay / Google Pay — Бесконтактная оплата (NFC)",
+          ewalletInfo: "Электронные кошельки (Vodafone Cash / InstaPay)",
+          last4Ph: "Последние 4 цифры Visa",
+          linkVisaBtn: "+ Привязать Visa",
+          noBookings: "Бронирований пока нет.",
+          paymentMethodPrefix: "Способ оплаты",
+          usernameLabel: "Имя пользователя",
+          passportLabel: "Номер паспорта",
+          licenseLabel: "Международные права",
+          saveBtn: "Сохранить",
+          lockNowBtn: "Заблокировать",
+          pinStatusOn: "PIN включен",
+          pinStatusOff: "PIN выключен",
+          togglePinOn: "Включить PIN",
+          togglePinOff: "Выключить PIN",
+          wrongPin: "Неверный PIN-код",
+          savedToast: "Данные сохранены",
+          srv: {
+            mobility: ["Поездки, Поезда и Авто", "Трансферы, поезда Talgo и аренда по паспорту"],
+            explore: ["Места и Экскурсии", "Пирамиды, GEM, сафари и дайвинг"],
+            food: ["Еда, Напитки и Доставка", "Рестораны и кафе + маркет и аптека"],
+            hotels: ["Отели и Курорты", "Каир, Луксор и Асуан по реальным ценам"],
+            esim: ["Мобильная eSIM", "Активация по паспорту и QR-код"],
+            translator: ["ИИ Переводчик и Гид", "Голосовой перевод ИИ + личный переводчик"],
+            maps: ["Google Карты и Офлайн", "Места, дороги, рестораны, отели и кафе"],
+            souvenirs: ["Сувениры и Подарки", "Папирус, масла и ремесла по фикс-цене"],
+            wallet: ["Оплата, Карты и Кошельки", "Visa, Apple Pay, Google Pay и кошельки"]
+          },
+          tabs: {
+            rides: "Поездки",
+            trains: "Поезда",
+            cars: "Авто",
+            landmarks: "Места",
+            tours: "Сафари и Дайвинг",
+            restaurants: "Рестораны и Кафе",
+            delivery: "Маркет и Аптека"
+          },
+          payDesc: {
+            "Visa": "Мгновенное списание с привязанной карты Visa.",
+            "Apple Pay": "Бесконтактная оплата телефоном через Apple Pay.",
+            "Google Pay": "Бесконтактная оплата телефоном через Google Pay.",
+            "E-Wallet": "Оплата через электронные кошельки (Vodafone Cash / InstaPay).",
+            "Wallet": "Списание с баланса Wanas Wallet."
+          }
+        },
+        zh: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `欢迎来到 Wanas，${n}！`,
+          sub: "在埃及永不感到陌生",
+          search: "搜索景点、酒店、餐厅、火车...",
+          wallet: "支付与钱包",
+          services: "Wanas 埃及全能服务",
+          quickTrans: "AI语音",
+          quickMaps: "谷歌地图",
+          quickEsim: "eSIM电话卡",
+          navHome: "首页",
+          navMaps: "地图",
+          navTrans: "AI翻译",
+          navBookings: "订单",
+          navAccount: "账户",
+          back: "返回",
+          book: "立即预订",
+          showMap: "查看地图",
+          confirmBooking: "确认预订与支付",
+          choosePay: "选择支付方式 (Wanas Pay)",
+          confirmPayBtn: "确认支付并生成凭证",
+          pinTitle: "Wanas | 安全锁",
+          pinHint: "输入 PIN 密码（默认：1234）",
+          unlockBtn: "解锁应用",
+          paidToast: "支付与预订已确认！",
+          sosToast: "旅游警察热线：126",
+          pickupLabel: "上车地点",
+          dropoffLabel: "目的地",
+          pickupDefault: "开罗国际机场 (T3)",
+          dropoffDefault: "开罗市中心 / 解放广场",
+          cartTitle: "订单购物车",
+          clearCart: "清空",
+          courierTitle: "超市与药店跑腿配送",
+          courierFeeLabel: "配送费",
+          hotelNotesLabel: "酒店名称、房号或备注",
+          hotelNotesPh: "例如：拉美西斯希尔顿 — 饮用水与防晒霜...",
+          aiTransTitle: "双向 AI 语音翻译器",
+          aiTransPh: "输入文本或模拟语音即时翻译...",
+          aiTransBtn: "立即翻译",
+          voiceSimBtn: "语音模拟",
+          interpTitle: "预约人工翻译与向导（4小时）",
+          interpSub: "开罗、吉萨、卢克索、阿斯旺、沙姆沙伊赫、赫尔格达",
+          interpCityPh: "所在城市或区域",
+          mapTitle: "谷歌地图与离线地图",
+          openGmaps: "在谷歌地图中打开路线",
+          offlineTitle: "已保存离线地图包",
+          offlineSub: "景点、道路、餐厅、酒店与咖啡馆离线可用",
+          addOfflineBtn: "+ 下载红海离线地图包 (110 MB)",
+          walletBalLabel: "Wanas 钱包余额",
+          topupBtn: "+ 充值 1,000 EGP",
+          linkedCardsLabel: "已绑定银行卡与手机支付",
+          nfcInfo: "Apple Pay / Google Pay — 手机非接触支付 (NFC)",
+          ewalletInfo: "埃及电子钱包 (Vodafone Cash / InstaPay)",
+          last4Ph: "Visa 卡后4位",
+          linkVisaBtn: "+ 绑定 Visa",
+          noBookings: "暂无订单，请选择任意服务开始体验。",
+          paymentMethodPrefix: "支付方式",
+          usernameLabel: "用户名",
+          passportLabel: "护照号码",
+          licenseLabel: "国际驾照号码",
+          saveBtn: "保存信息",
+          lockNowBtn: "立即锁定",
+          pinStatusOn: "PIN 锁已开启",
+          pinStatusOff: "PIN 锁已关闭",
+          togglePinOn: "开启 PIN 锁",
+          togglePinOff: "关闭 PIN 锁",
+          wrongPin: "PIN 密码错误",
+          savedToast: "信息已保存",
+          srv: {
+            mobility: ["出行、火车与租车", "打车服务、Talgo 高铁与护照租车"],
+            explore: ["景点与特色体验", "金字塔、大埃及博物馆、沙漠冲沙与潜水"],
+            food: ["美食、饮品与配送", "地道餐厅与咖啡馆 + 超市与药店代购"],
+            hotels: ["酒店与度假村", "开罗、卢克索与阿斯旺真实价格"],
+            esim: ["手机 eSIM 流量卡", "护照登记与二维码即时激活"],
+            translator: ["AI 翻译与人工向导", "双向 AI 语音翻译 + 预约人工随行翻译"],
+            maps: ["谷歌地图与离线地图", "景点、道路、餐厅、酒店与咖啡馆"],
+            souvenirs: ["纪念品与礼品店", "莎草纸画、埃及香精与手工艺品一口价"],
+            wallet: ["支付、银行卡与钱包", "Visa、Apple Pay、Google Pay 与电子钱包"]
+          },
+          tabs: {
+            rides: "打车出行",
+            trains: "火车票",
+            cars: "租车服务",
+            landmarks: "景点门票",
+            tours: "冲沙与潜水",
+            restaurants: "餐厅与咖啡",
+            delivery: "超市与药店"
+          },
+          payDesc: {
+            "Visa": "使用已绑定的 Visa 银行卡即时支付。",
+            "Apple Pay": "通过 Apple Pay 进行手机非接触支付。",
+            "Google Pay": "通过 Google Pay 进行手机非接触支付。",
+            "E-Wallet": "通过电子钱包支付 (Vodafone Cash / InstaPay)。",
+            "Wallet": "直接从您的 Wanas 钱包余额扣款。"
+          }
+        },
+        it: {
+          dir: "ltr",
+          appTitle: "Wanas | ونس",
+          tagline: "Never a stranger in Egypt",
+          welcome: (n) => `Benvenuto su Wanas, ${n}!`,
+          sub: "Mai uno straniero in Egitto",
+          search: "Cerca monumenti, hotel, treni...",
+          wallet: "Pagamenti",
+          services: "Servizi Wanas in Egitto",
+          quickTrans: "Voce AI",
+          quickMaps: "Google Maps",
+          quickEsim: "eSIM",
+          navHome: "Home",
+          navMaps: "Mappe",
+          navTrans: "Traduttore AI",
+          navBookings: "Prenotazioni",
+          navAccount: "Account",
+          back: "Indietro",
+          book: "Prenota",
+          showMap: "Sulla mappa",
+          confirmBooking: "Conferma prenotazione e pagamento",
+          choosePay: "Scegli metodo di pagamento (Wanas Pay)",
+          confirmPayBtn: "Conferma pagamento ed emetti ricevuta",
+          pinTitle: "Wanas | Blocco PIN",
+          pinHint: "Inserisci il PIN (Predefinito: 1234)",
+          unlockBtn: "Sblocca",
+          paidToast: "Pagamento e prenotazione confermati!",
+          sosToast: "Polizia turistica: 126",
+          pickupLabel: "Punto di partenza",
+          dropoffLabel: "Destinazione",
+          pickupDefault: "Aeroporto del Cairo (Terminal 3)",
+          dropoffDefault: "Centro Cairo / Piazza Tahrir",
+          cartTitle: "Carrello ordine",
+          clearCart: "Svuota",
+          courierTitle: "Consegna Supermercato e Farmacia",
+          courierFeeLabel: "Costo consegna",
+          hotelNotesLabel: "Nome hotel, camera o note",
+          hotelNotesPh: "es. Ramses Hilton — acqua e crema solare...",
+          aiTransTitle: "Traduttore Vocale AI Bidirezionale",
+          aiTransPh: "Scrivi o simula la voce per tradurre...",
+          aiTransBtn: "Traduci",
+          voiceSimBtn: "Simula voce",
+          interpTitle: "Noleggia interprete e guida (4h)",
+          interpSub: "Il Cairo, Giza, Luxor, Assuan, Sharm el-Sheikh, Hurghada",
+          interpCityPh: "Città o zona",
+          mapTitle: "Google Maps e Offline",
+          openGmaps: "Apri indicazioni in Google Maps",
+          offlineTitle: "Mappe salvate offline",
+          offlineSub: "Monumenti, strade, ristoranti, hotel e caffè",
+          addOfflineBtn: "+ Scarica mappa Mar Rosso offline (110 MB)",
+          walletBalLabel: "Saldo Wanas Wallet",
+          topupBtn: "+ Ricarica 1,000 EGP",
+          linkedCardsLabel: "Carte collegate e pagamenti mobile",
+          nfcInfo: "Apple Pay / Google Pay — Pagamento contactless (NFC)",
+          ewalletInfo: "Portafogli elettronici (Vodafone Cash / InstaPay)",
+          last4Ph: "Ultime 4 cifre Visa",
+          linkVisaBtn: "+ Collega Visa",
+          noBookings: "Nessuna prenotazione al momento.",
+          paymentMethodPrefix: "Metodo di pagamento",
+          usernameLabel: "Nome utente",
+          passportLabel: "Numero passaporto",
+          licenseLabel: "Patente internazionale",
+          saveBtn: "Salva",
+          lockNowBtn: "Blocca ora",
+          pinStatusOn: "PIN attivo",
+          pinStatusOff: "PIN disattivato",
+          togglePinOn: "Attiva PIN",
+          togglePinOff: "Disattiva PIN",
+          wrongPin: "Codice PIN errato",
+          savedToast: "Dati salvati",
+          srv: {
+            mobility: ["Trasporti, Treni e Auto", "Corse, treni Talgo e noleggio con passaporto"],
+            explore: ["Monumenti ed Esperienze", "Piramidi, GEM, safari e immersioni"],
+            food: ["Cibo, Bevande e Consegna", "Ristoranti e caffè + market e farmacia"],
+            hotels: ["Hotel e Resort", "Il Cairo, Luxor e Assuan a tariffe reali"],
+            esim: ["Scheda eSIM Mobile", "Attivazione con passaporto e codice QR"],
+            translator: ["Traduttore AI e Interprete", "Voce AI bidirezionale + interprete umano"],
+            maps: ["Google Maps e Offline", "Monumenti, strade, hotel, ristoranti e caffè"],
+            souvenirs: ["Negozi Souvenir e Regali", "Papiro, essenze e artigianato a prezzo fisso"],
+            wallet: ["Pagamenti, Carte e Wallet", "Visa, Apple Pay, Google Pay e e-wallet"]
+          },
+          tabs: {
+            rides: "Corse",
+            trains: "Treni",
+            cars: "Noleggio auto",
+            landmarks: "Monumenti",
+            tours: "Safari e Immersioni",
+            restaurants: "Ristoranti e Caffè",
+            delivery: "Market e Farmacia"
+          },
+          payDesc: {
+            "Visa": "Addebito immediato sulla carta Visa collegata.",
+            "Apple Pay": "Pagamento mobile contactless con Apple Pay.",
+            "Google Pay": "Pagamento mobile contactless con Google Pay.",
+            "E-Wallet": "Pagamento tramite e-wallet (Vodafone Cash / InstaPay).",
+            "Wallet": "Scalo diretto dal saldo Wanas Wallet."
+          }
+        }
+      };
+
+      const ITEM_I18N = {
+        r1: {
+          en: { name: "Wanas Economy Ride (Cairo Airport → Downtown)", meta: "A/C car • Live tracking & fixed fare" },
+          fr: { name: "Trajet Wanas Éco (Aéroport du Caire → Centre)", meta: "Climatisé • Suivi direct & tarif fixe" },
+          de: { name: "Wanas Economy Fahrt (Flughafen Kairo → Zentrum)", meta: "Klimatisiert • Live-Tracking & Festpreis" },
+          es: { name: "Traslado Wanas Eco (Aeropuerto El Cairo → Centro)", meta: "Aire acondicionado • Seguimiento y tarifa fija" },
+          ru: { name: "Поездка Wanas Эконом (Аэропорт Каира → Центр)", meta: "Кондиционер • Трекинг и фикс. цена" },
+          zh: { name: "Wanas 经济专车（开罗机场 → 市中心）", meta: "空调专车 • 实时定位与一口价" },
+          it: { name: "Corsa Wanas Economy (Aeroporto Cairo → Centro)", meta: "Clima • Tracciamento live e tariffa fissa" }
+        },
+        r2: {
+          en: { name: "Wanas Comfort Ride (Zamalek → Giza Pyramids)", meta: "Modern car • English-speaking driver" },
+          fr: { name: "Trajet Wanas Confort (Zamalek → Pyramides de Gizeh)", meta: "Véhicule récent • Chauffeur anglophone" },
+          de: { name: "Wanas Comfort Fahrt (Zamalek → Pyramiden von Gizeh)", meta: "Modernes Auto • Englischsprachiger Fahrer" },
+          es: { name: "Traslado Wanas Confort (Zamalek → Pirámides de Guiza)", meta: "Auto moderno • Conductor en inglés" },
+          ru: { name: "Поездка Wanas Комфорт (Замалек → Пирамиды Гизы)", meta: "Комфорт-авто • Водитель с англ." },
+          zh: { name: "Wanas 舒适专车（扎马雷克 → 吉萨金字塔）", meta: "舒适车型 • 支持英语沟通司机" },
+          it: { name: "Corsa Wanas Comfort (Zamalek → Piramidi di Giza)", meta: "Auto moderna • Autista con inglese" }
+        },
+        r3: {
+          en: { name: "Wanas Family Van (7 Seats)", meta: "Ideal for families & large luggage" },
+          fr: { name: "Van Familial Wanas (7 places)", meta: "Idéal familles & grands bagages" },
+          de: { name: "Wanas Familien-Van (7 Sitze)", meta: "Ideal für Familien & viel Gepäck" },
+          es: { name: "Van Familiar Wanas (7 plazas)", meta: "Ideal para familias y equipaje grande" },
+          ru: { name: "Семейный вэн Wanas (7 мест)", meta: "Подходит для семьи и багажа" },
+          zh: { name: "Wanas 家庭商务车（7座）", meta: "适合家庭出行与大件行李" },
+          it: { name: "Van Familiare Wanas (7 posti)", meta: "Ideale per famiglie e bagagli" }
+        },
+        t1: {
+          en: { name: "Talgo Luxury Train (Cairo → Alexandria)", meta: "1st Class • Screens & Wi-Fi • ~2.5 hrs" },
+          fr: { name: "Train Talgo Luxe (Le Caire → Alexandrie)", meta: "1re classe • Écrans & Wi-Fi • ~2h30" },
+          de: { name: "Talgo Luxuszug (Kairo → Alexandria)", meta: "1. Klasse • Bildschirme & WLAN • ca. 2,5 Std." },
+          es: { name: "Tren Talgo Lujo (El Cairo → Alejandría)", meta: "1.ª clase • Pantallas y Wi-Fi • ~2,5 h" },
+          ru: { name: "Скоростной поезд Talgo (Каир → Александрия)", meta: "1-й класс • Wi-Fi • ~2.5 ч" },
+          zh: { name: "Talgo 豪华高铁（开罗 → 亚历山大）", meta: "一等座 • Wi-Fi • 约2.5小时" },
+          it: { name: "Treno Talgo Luxury (Il Cairo → Alessandria)", meta: "1ª classe • Schermi e Wi-Fi • ~2,5 ore" }
+        },
+        t2: {
+          en: { name: "Talgo Luxury Train (Cairo → Luxor)", meta: "1st Class • Reclining seats & meals" },
+          fr: { name: "Train Talgo Luxe (Le Caire → Louxor)", meta: "1re classe • Sièges confort & repas" },
+          de: { name: "Talgo Luxuszug (Kairo → Luxor)", meta: "1. Klasse • Komfortsitze & Verpflegung" },
+          es: { name: "Tren Talgo Lujo (El Cairo → Luxor)", meta: "1.ª clase • Asientos cómodos y comidas" },
+          ru: { name: "Поезд Talgo (Каир → Луксор)", meta: "1-й класс • Комфортные кресла" },
+          zh: { name: "Talgo 豪华列车（开罗 → 卢克索）", meta: "一等座 • 舒适座椅与餐食" },
+          it: { name: "Treno Talgo Luxury (Il Cairo → Luxor)", meta: "1ª classe • Sedili comodi e pasti" }
+        },
+        t3: {
+          en: { name: "Talgo Luxury Train (Cairo → Aswan)", meta: "1st Class • Scenic Nile corridor" },
+          fr: { name: "Train Talgo Luxe (Le Caire → Assouan)", meta: "1re classe • Trajet vers le sud du Nil" },
+          de: { name: "Talgo Luxuszug (Kairo → Assuan)", meta: "1. Klasse • Strecke nach Oberägypten" },
+          es: { name: "Tren Talgo Lujo (El Cairo → Asuán)", meta: "1.ª clase • Ruta hacia el sur del Nilo" },
+          ru: { name: "Поезд Talgo (Каир → Асуан)", meta: "1-й класс • Маршрут на юг Египта" },
+          zh: { name: "Talgo 豪华列车（开罗 → 阿斯旺）", meta: "一等座 • 南下尼罗河线路" },
+          it: { name: "Treno Talgo Luxury (Il Cairo → Assuan)", meta: "1ª classe • Tratta verso il sud del Nilo" }
+        },
+        l1: {
+          en: { name: "Giza Pyramids & Sphinx Complex", meta: "Official foreign entry ticket • Giza" },
+          fr: { name: "Pyramides de Gizeh & Sphinx", meta: "Billet officiel étranger • Gizeh" },
+          de: { name: "Pyramiden von Gizeh & Sphinx", meta: "Offizielles Eintrittsticket • Gizeh" },
+          es: { name: "Pirámides de Guiza y Esfinge", meta: "Entrada oficial para extranjeros • Guiza" },
+          ru: { name: "Пирамиды Гизы и Сфинкс", meta: "Официальный входной билет • Гиза" },
+          zh: { name: "吉萨金字塔群与狮身人面像", meta: "外国游客官方门票 • 吉萨" },
+          it: { name: "Piramidi di Giza e Sfinge", meta: "Biglietto ufficiale esteri • Giza" }
+        },
+        l2: {
+          en: { name: "Grand Egyptian Museum (GEM)", meta: "Main galleries & Grand Atrium • Giza" },
+          fr: { name: "Grand Musée Égyptien (GEM)", meta: "Galeries principales & Grand Atrium" },
+          de: { name: "Großes Ägyptisches Museum (GEM)", meta: "Haupthallen & Atrium • Gizeh" },
+          es: { name: "Gran Museo Egipcio (GEM)", meta: "Salas principales y Gran Atrio" },
+          ru: { name: "Большой Египетский музей (GEM)", meta: "Главные залы и атриум • Гиза" },
+          zh: { name: "大埃及博物馆 (GEM)", meta: "主展厅与大中庭 • 吉萨" },
+          it: { name: "Grande Museo Egizio (GEM)", meta: "Gallerie principali e atrio • Giza" }
+        },
+        l3: {
+          en: { name: "The Egyptian Museum in Tahrir", meta: "Pharaonic treasures • Downtown Cairo" },
+          fr: { name: "Musée Égyptien de Tahrir", meta: "Trésors pharaoniques • Centre du Caire" },
+          de: { name: "Ägyptisches Museum am Tahrir", meta: "Pharaonische Schätze • Kairo Zentrum" },
+          es: { name: "Museo Egipcio de Tahrir", meta: "Tesoros faraónicos • Centro de El Cairo" },
+          ru: { name: "Египетский музей на площади Тахрир", meta: "Сокровища фараонов • Центр Каира" },
+          zh: { name: "开罗解放广场埃及博物馆", meta: "古埃及珍宝 • 开罗市中心" },
+          it: { name: "Museo Egizio di Tahrir", meta: "Tesori faraonici • Centro del Cairo" }
+        },
+        l4: {
+          en: { name: "Citadel of Saladin & Mosque of Muhammad Ali", meta: "Panoramic Cairo views • Mokattam" },
+          fr: { name: "Citadelle de Saladin & Mosquée Mohammed Ali", meta: "Vue panoramique sur Le Caire" },
+          de: { name: "Zitadelle von Saladin & Muhammad-Ali-Moschee", meta: "Panoramablick über Kairo" },
+          es: { name: "Ciudadela de Saladino y Mezquita de Muhammad Ali", meta: "Vista panorámica de El Cairo" },
+          ru: { name: "Цитадель Саладина и мечеть Мухаммеда Али", meta: "Панорама Каира • Мокаттам" },
+          zh: { name: "萨拉丁城堡与穆罕默德·阿里清真寺", meta: "俯瞰开罗全景 • 穆卡塔姆" },
+          it: { name: "Cittadella del Saladino e Moschea di Muhammad Ali", meta: "Vista panoramica sul Cairo" }
+        },
+        l5: {
+          en: { name: "Valley of the Kings — West Bank, Luxor", meta: "3 royal tombs entry ticket • Luxor" },
+          fr: { name: "Vallée des Rois — Rive Ouest, Louxor", meta: "Billet d'entrée 3 tombes royales" },
+          de: { name: "Tal der Könige — Westufer, Luxor", meta: "Eintritt für 3 Königsgräber • Luxor" },
+          es: { name: "Valle de los Reyes — Orilla Occidental, Luxor", meta: "Entrada para 3 tumbas reales" },
+          ru: { name: "Долина царей — Западный берег, Луксор", meta: "Билет в 3 гробницы • Луксор" },
+          zh: { name: "帝王谷 — 卢克索西岸", meta: "含3座国王墓室门票 • 卢克索" },
+          it: { name: "Valle dei Re — Riva Ovest, Luxor", meta: "Ingresso per 3 tombe reali • Luxor" }
+        },
+        l6: {
+          en: { name: "Karnak Temple Complex — Luxor", meta: "Avenue of Sphinxes & Great Hypostyle Hall" },
+          fr: { name: "Temples de Karnak — Louxor", meta: "Allée des Sphinx & Grande Salle Hypostyle" },
+          de: { name: "Tempelanlage von Karnak — Luxor", meta: "Sphingenallee & Große Säulenhalle" },
+          es: { name: "Complejo de Templos de Karnak — Luxor", meta: "Avenida de Esfinges y Gran Sala Hipóstila" },
+          ru: { name: "Карнакский храмовый комплекс — Луксор", meta: "Аллея сфинксов и гипостильный зал" },
+          zh: { name: "卡尔纳克神庙群 — 卢克索", meta: "斯芬克斯大道与大柱厅" },
+          it: { name: "Complesso di Karnak — Luxor", meta: "Viale delle Sfingi e Grande Sala Ipostila" }
+        },
+        l7: {
+          en: { name: "Philae Temple — Aswan", meta: "Sacred Nile island temple • Aswan" },
+          fr: { name: "Temple de Philae — Assouan", meta: "Sanctuaire insulaire sur le Nil" },
+          de: { name: "Philae-Tempel — Assuan", meta: "Inseltempel im Nil • Assuan" },
+          es: { name: "Templo de Filae — Asuán", meta: "Templo insular en el Nilo • Asuán" },
+          ru: { name: "Храм Филе — Асуан", meta: "Храм на острове на Ниле • Асуан" },
+          zh: { name: "菲莱神庙 — 阿斯旺", meta: "尼罗河岛屿神庙 • 阿斯旺" },
+          it: { name: "Tempio di File — Assuan", meta: "Tempio sull'isola del Nilo • Assuan" }
+        },
+        l8: {
+          en: { name: "Bibliotheca Alexandrina & Qaitbay Citadel", meta: "Coastal & cultural tour • Alexandria" },
+          fr: { name: "Bibliothèque d'Alexandrie & Citadelle Qaitbay", meta: "Visite culturelle & côtière • Alexandrie" },
+          de: { name: "Bibliotheca Alexandrina & Qaitbay-Zitadelle", meta: "Kultur- & Küstentour • Alexandria" },
+          es: { name: "Biblioteca de Alejandría y Ciudadela Qaitbay", meta: "Tour cultural y costero • Alejandría" },
+          ru: { name: "Александрийская библиотека и форт Кайт-Бей", meta: "Экскурсия по побережью • Александрия" },
+          zh: { name: "亚历山大图书馆与凯特贝城堡", meta: "地中海文化与海岸之旅 • 亚历山大" },
+          it: { name: "Biblioteca di Alessandria e Fortezza di Qaitbay", meta: "Tour culturale e costiero • Alessandria" }
+        },
+        tr1: {
+          en: { name: "Desert Quad Safari & Bedouin Dinner", meta: "Sharm El Sheikh / Hurghada • 4 hrs" },
+          fr: { name: "Safari Quad Désert & Dîner Bédouin", meta: "Charm el-Cheikh / Hourghada • 4h" },
+          de: { name: "Wüsten-Quad-Safari & Beduinen-Abendessen", meta: "Scharm asch-Schaich / Hurghada • 4 Std." },
+          es: { name: "Safari en Quad por el Desierto y Cena Beduina", meta: "Sharm el-Sheij / Hurgada • 4 h" },
+          ru: { name: "Сафари на квадроциклах и ужин бедуинов", meta: "Шарм-эль-Шейх / Хургада • 4 ч" },
+          zh: { name: "沙漠全地形车冲沙与贝都因晚餐", meta: "沙姆沙伊赫 / 赫尔格达 • 4小时" },
+          it: { name: "Safari in Quad nel Deserto e Cena Beduina", meta: "Sharm el-Sheikh / Hurghada • 4 ore" }
+        },
+        tr2: {
+          en: { name: "Yacht Diving & Snorkeling (Blue Hole / Ras Mohammed)", meta: "Gear, lunch & transfers included" },
+          fr: { name: "Plongée & Snorkeling en Yacht (Blue Hole / Ras Mohammed)", meta: "Équipement, déjeuner & transferts inclus" },
+          de: { name: "Yacht-Tauchen & Schnorcheln (Blue Hole / Ras Mohammed)", meta: "Ausrüstung, Mittagessen & Transfer inkl." },
+          es: { name: "Buceo y Snorkel en Yate (Blue Hole / Ras Mohammed)", meta: "Equipo, almuerzo y traslados incluidos" },
+          ru: { name: "Дайвинг и снорклинг на яхте (Blue Hole / Рас-Мохаммед)", meta: "Снаряжение, обед и трансфер включены" },
+          zh: { name: "游艇深潜与浮潜（蓝洞 / 穆罕默德角）", meta: "含装备、午餐与接送" },
+          it: { name: "Immersioni e Snorkeling in Yacht (Blue Hole / Ras Mohammed)", meta: "Attrezzatura, pranzo e transfer inclusi" }
+        },
+        tr3: {
+          en: { name: "Sunrise Hot Air Balloon — Luxor", meta: "Panoramic view over Luxor & the Nile" },
+          fr: { name: "Vol en Montgolfière au Lever du Jour — Louxor", meta: "Vue panoramique sur Louxor et le Nil" },
+          de: { name: "Heißluftballon bei Sonnenaufgang — Luxor", meta: "Panoramablick über Luxor & den Nil" },
+          es: { name: "Globo Aerostático al Amanecer — Luxor", meta: "Vista panorámica sobre Luxor y el Nilo" },
+          ru: { name: "Полет на воздушном шаре на рассвете — Луксор", meta: "Панорама Луксора и Нила" },
+          zh: { name: "卢克索日出热气球之旅", meta: "俯瞰卢克索古迹与尼罗河全景" },
+          it: { name: "Mongolfiera all'Alba — Luxor", meta: "Vista panoramica su Luxor e sul Nilo" }
+        },
+        tr4: {
+          en: { name: "Sunset Nile Felucca Sail — Cairo / Aswan", meta: "Peaceful Nile ride with tea & drinks" },
+          fr: { name: "Balade en Felouque au Coucher du Soleil", meta: "Navigation paisible sur le Nil avec thé" },
+          de: { name: "Sonnenuntergang auf der Nil-Feluke", meta: "Entspannte Nilfahrt mit Tee & Getränken" },
+          es: { name: "Paseo en Faluca al Atardecer por el Nilo", meta: "Paseo tranquilo por el Nilo con té" },
+          ru: { name: "Прогулка на фелюге на закате по Нилу", meta: "Спокойный круиз по Нилу с чаем" },
+          zh: { name: "尼罗河日落三角帆船体验", meta: "尼罗河惬意泛舟含茶饮" },
+          it: { name: "Giro in Feluca al Tramonto sul Nilo", meta: "Navigazione tranquilla sul Nilo con tè" }
+        },
+        d_sm1: {
+          en: { name: "Bottled Water & Natural Juices Pack", meta: "Mineral water & juices" },
+          fr: { name: "Pack Eau Minérale & Jus Naturels", meta: "Eau et jus" },
+          de: { name: "Mineralwasser- & Saftpaket", meta: "Wasser & Säfte" },
+          es: { name: "Pack de Agua Mineral y Jugos Naturales", meta: "Agua y jugos" },
+          ru: { name: "Набор воды и натуральных соков", meta: "Вода и соки" },
+          zh: { name: "矿泉水与天然果汁组合", meta: "瓶装水与果汁" },
+          it: { name: "Pack Acqua Minerale e Succhi Naturali", meta: "Acqua e succhi" }
+        },
+        d_sm2: {
+          en: { name: "Snacks, Chips, Chocolate & Bakery", meta: "Travel snacks" },
+          fr: { name: "Snacks, Chips, Chocolat & Viennoiseries", meta: "Encas voyage" },
+          de: { name: "Snacks, Chips, Schokolade & Gebäck", meta: "Reisesnacks" },
+          es: { name: "Snacks, Papas, Chocolate y Panadería", meta: "Snacks de viaje" },
+          ru: { name: "Снэки, чипсы, шоколад и выпечка", meta: "Перекусы" },
+          zh: { name: "零食、薯片、巧克力与烘焙点心", meta: "旅途小食" },
+          it: { name: "Snack, Patatine, Cioccolato e Dolci", meta: "Snack da viaggio" }
+        },
+        d_sm3: {
+          en: { name: "Dairy, Cheese, Fresh Fruit & Breakfast", meta: "Fresh breakfast items" },
+          fr: { name: "Produits Laitiers, Fromages, Fruits & Petit-déj", meta: "Petit-déjeuner frais" },
+          de: { name: "Milchprodukte, Käse, Obst & Frühstück", meta: "Frisches Frühstück" },
+          es: { name: "Lácteos, Quesos, Fruta Fresca y Desayuno", meta: "Desayuno fresco" },
+          ru: { name: "Молочные продукты, сыр, фрукты и завтрак", meta: "Свежий завтрак" },
+          zh: { name: "乳制品、奶酪、新鲜水果与早餐", meta: "新鲜早餐补给" },
+          it: { name: "Latticini, Formaggi, Frutta Fresca e Colazione", meta: "Colazione fresca" }
+        },
+        d_sm4: {
+          en: { name: "Personal Care, Tissues & Daily Essentials", meta: "Daily essentials" },
+          fr: { name: "Soins Personnels, Mouchoirs & Essentiels", meta: "Essentiels du quotidien" },
+          de: { name: "Körperpflege, Taschentücher & Alltagsbedarf", meta: "Alltagsbedarf" },
+          es: { name: "Cuidado Personal, Pañuelos y Básicos", meta: "Básicos diarios" },
+          ru: { name: "Средства гигиены, салфетки и мелочи", meta: "Товары первой необходимости" },
+          zh: { name: "个人洗护、纸巾与日用品", meta: "日常洗护与必需品" },
+          it: { name: "Cura Personale, Fazzoletti e Articoli Quotidiani", meta: "Articoli quotidiani" }
+        },
+        d_ph1: {
+          en: { name: "Pain Relievers, Fever & Cold/Stomach Care", meta: "Pharmacy essentials" },
+          fr: { name: "Antalgiques, Fièvre, Rhume & Estomac", meta: "Pharmacie de base" },
+          de: { name: "Schmerzmittel, Fieber, Erkältung & Magen", meta: "Apothekenbedarf" },
+          es: { name: "Analgésicos, Fiebre, Resfriado y Estómago", meta: "Farmacia básica" },
+          ru: { name: "Обезболивающие, жаропонижающие и ЖКТ", meta: "Аптечка" },
+          zh: { name: "退烧止痛、感冒与肠胃常备药", meta: "药店常备药" },
+          it: { name: "Antidolorifici, Febbre, Raffreddore e Stomaco", meta: "Farmacia di base" }
+        },
+        d_ph2: {
+          en: { name: "Sunscreen (SPF 50+) & After-Sun Lotion", meta: "Sun protection" },
+          fr: { name: "Crème Solaire (SPF 50+) & Après-Soleil", meta: "Protection solaire" },
+          de: { name: "Sonnencreme (LSF 50+) & After-Sun", meta: "Sonnenschutz" },
+          es: { name: "Protector Solar (FPS 50+) y After-Sun", meta: "Protección solar" },
+          ru: { name: "Солнцезащитный крем (SPF 50+) и после загара", meta: "Защита от солнца" },
+          zh: { name: "防晒霜 (SPF 50+) 与晒后修复", meta: "防晒护理" },
+          it: { name: "Crema Solare (SPF 50+) e Doposole", meta: "Protezione solare" }
+        },
+        d_ph3: {
+          en: { name: "First Aid Kit, Bandages & Antiseptics", meta: "First aid" },
+          fr: { name: "Trousse de Premiers Secours & Antiseptiques", meta: "Premiers secours" },
+          de: { name: "Erste-Hilfe-Set, Pflaster & Desinfektion", meta: "Erste Hilfe" },
+          es: { name: "Botiquín de Primeros Auxilios y Antisépticos", meta: "Primeros auxilios" },
+          ru: { name: "Аптечка первой помощи, пластыри и антисептик", meta: "Первая помощь" },
+          zh: { name: "急救包、创可贴与消毒用品", meta: "急救护理" },
+          it: { name: "Kit Primo Soccorso, Cerotti e Antisettici", meta: "Primo soccorso" }
+        },
+        d_ph4: {
+          en: { name: "Vitamins, Hydration Salts & Eye Drops", meta: "Hydration & vitamins" },
+          fr: { name: "Vitamines, Sels de Réhydratation & Collyre", meta: "Hydratation & vitamines" },
+          de: { name: "Vitamine, Elektrolyte & Augentropfen", meta: "Vitamine & Elektrolyte" },
+          es: { name: "Vitaminas, Sales de Hidratación y Colirio", meta: "Hidratación y vitaminas" },
+          ru: { name: "Витамины, регидратация и глазные капли", meta: "Витамины и гидратация" },
+          zh: { name: "维生素、补液盐与滴眼液", meta: "补水与维生素" },
+          it: { name: "Vitamine, Sali Reidratanti e Collirio", meta: "Idratazione e vitamine" }
+        }
+      };
+
+      const ICONS = {
+        mobility: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
+        explore: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/></svg>`,
+        food: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`,
+        hotels: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>`,
+        esim: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>`,
+        translator: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`,
+        maps: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>`,
+        souvenirs: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>`,
+        wallet: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
+      };
+
+      const SERVICE_KEYS = ["mobility", "explore", "food", "hotels", "esim", "translator", "maps", "souvenirs", "wallet"];
+
+      const DATA = {
+        rides: [
+          { id: "r1", name: "توصيل ونس اقتصادي (مطار القاهرة ← وسط البلد)", meta: "سيارة مكيفة • تتبع مباشر وسعر ثابت", priceEgp: 260, lat: 30.0444, lng: 31.2357 },
+          { id: "r2", name: "توصيل ونس كومفورت (الزمالك ← أهرامات الجيزة)", meta: "سيارة حديثة • سائق يتحدث الإنجليزية", priceEgp: 340, lat: 29.9792, lng: 31.1342 },
+          { id: "r3", name: "توصيل ونس عائلي (فان 7 ركاب)", meta: "مناسب للعائلات والحقائب الكبيرة", priceEgp: 520, lat: 30.0444, lng: 31.2357 }
+        ],
+        trains: [
+          { id: "t1", name: "قطار تالجو الفاخر (القاهرة ← الإسكندرية)", meta: "الدرجة الأولى • شاشات عرض وواي فاي • ساعتين ونصف", priceEgp: 500, lat: 30.0632, lng: 31.2469 },
+          { id: "t2", name: "قطار تالجو الفاخر (القاهرة ← الأقصر)", meta: "الدرجة الأولى • مقاعد مريحة ووجبات", priceEgp: 880, lat: 25.6969, lng: 32.6422 },
+          { id: "t3", name: "قطار تالجو الفاخر (القاهرة ← أسوان)", meta: "الدرجة الأولى • رحلة نيلية سريعة", priceEgp: 1000, lat: 24.0934, lng: 32.8998 }
+        ],
+        cars: [
+          { id: "c1", name: "تأجير يومي: Nissan Sunny / Hyundai Elantra", meta: "تأمين شامل • تسليم بالمطار أو الفندق (بالباسبور والرخصة الدولية)", priceEgp: 1650, extra: "passport_license", lat: 30.0444, lng: 31.2357 },
+          { id: "c2", name: "تأجير يومي SUV: Kia Sportage / Hyundai Tucson", meta: "مثالية للسفر بين المدن • تسليم بالباسبور والرخصة الدولية", priceEgp: 2800, extra: "passport_license", lat: 30.0444, lng: 31.2357 }
+        ],
+        landmarks: [
+          { id: "l1", name: "منطقة أهرامات الجيزة وأبو الهول", meta: "تذكرة دخول رسمية للأجانب • الجيزة", priceEgp: 700, lat: 29.9792, lng: 31.1342 },
+          { id: "l2", name: "المتحف المصري الكبير (GEM)", meta: "القاعات الرئيسية والبهو العظيم • الرماية", priceEgp: 1830, lat: 29.9946, lng: 31.1194 },
+          { id: "l3", name: "المتحف المصري بالتحرير", meta: "كنوز الدولة القديمة والوسطى والحديثة • وسط القاهرة", priceEgp: 550, lat: 30.0478, lng: 31.2336 },
+          { id: "l4", name: "قلعة صلاح الدين الأيوبي ومسجد محمد علي", meta: "إطلالة بانورامية على القاهرة • المقطم", priceEgp: 550, lat: 30.0287, lng: 31.2599 },
+          { id: "l5", name: "وادي الملوك — البر الغربي بالأقصر", meta: "تذكرة دخول 3 مقابر ملكية • الأقصر", priceEgp: 750, lat: 25.7402, lng: 32.6014 },
+          { id: "l6", name: "معابد الكرنك — الأقصر", meta: "طريق الكباش وصالة الأعمدة الكبرى", priceEgp: 600, lat: 25.7188, lng: 32.6573 },
+          { id: "l7", name: "معابد فيلة — أسوان", meta: "مزار جزيرة فيلة المقدسة على النيل • أسوان", priceEgp: 550, lat: 24.0256, lng: 32.8842 },
+          { id: "l8", name: "مكتبة الإسكندرية وقلعة قايتباي", meta: "جولة ثقافية وساحلية على البحر المتوسط • الإسكندرية", priceEgp: 420, lat: 31.2089, lng: 29.9092 }
+        ],
+        tours: [
+          { id: "tr1", name: "جولة سفاري بيتش باجي وعشاء بدوي", meta: "شرم الشيخ / الغردقة • 4 ساعات مع مرشد", priceEgp: 1250, lat: 27.9158, lng: 34.3300 },
+          { id: "tr2", name: "رحلة غوص وسنوركلينج باليخت (البلو هول / رأس محمد)", meta: "شاملة معدات الغوص والغداء والانتقالات", priceEgp: 2100, lat: 28.5722, lng: 34.5372 },
+          { id: "tr3", name: "رحلة منطاد الهواء الساخن عند الشروق — الأقصر", meta: "إطلالة بانورامية فوق معابد الأقصر والنيل", priceEgp: 3600, lat: 25.7188, lng: 32.6573 },
+          { id: "tr4", name: "جولة فلوكة نيلية عند الغروب — القاهرة / أسوان", meta: "رحلة هادئة على النيل مع شاي ومشروبات", priceEgp: 480, lat: 30.0566, lng: 31.2262 }
+        ],
+        restaurants: [
+          { id: "f1", name: "مطعم أبو السيد (Abou El Sid) — الزمالك", meta: "طواجن مصرية أصيلة وحمام محشي", priceEgp: 650, lat: 30.0609, lng: 31.2197 },
+          { id: "f2", name: "مطعم زوبا (Zooba) — الزمالك", meta: "أكلات شارع مصرية عصرية وصحية", priceEgp: 320, lat: 30.0618, lng: 31.2212 },
+          { id: "f3", name: "كشري أبو طارق — وسط البلد", meta: "أشهر طبق كشري مصري في القاهرة", priceEgp: 110, lat: 30.0503, lng: 31.2377 },
+          { id: "f4", name: "كشري التحرير — وسط البلد", meta: "كشري وطواجن ومكرونات سريعة", priceEgp: 105, lat: 30.0454, lng: 31.2362 },
+          { id: "f5", name: "مطعم جاد (GAD) — القاهرة", meta: "فول بالخلطة، طعمية بالسمسم، ومشويات", priceEgp: 180, lat: 30.0459, lng: 31.2384 },
+          { id: "f6", name: "مطعم صبحية (Sobhy Kaber) — شبرا", meta: "مشويات وكباب وطواجن مصرية", priceEgp: 540, lat: 30.0725, lng: 31.2456 },
+          { id: "f7", name: "مقهى الفيشاوي — خان الخليلي", meta: "شاي بالنعناع وقهوة تركي في القاهرة التاريخية", priceEgp: 140, lat: 30.0477, lng: 31.2623 },
+          { id: "f8", name: "كافيه ريش (Cafe Riche) — وسط البلد", meta: "مقهى تاريخي ومشروبات ووجبات خفيفة", priceEgp: 190, lat: 30.0486, lng: 31.2398 },
+          { id: "f9", name: "مطعم خليج القروش — شرم الشيخ", meta: "مأكولات بحرية طازجة على البحر الأحمر", priceEgp: 890, lat: 27.9654, lng: 34.3917 },
+          { id: "f10", name: "جاكوب كافيه (الغردقة) / إيفري داي كافيه (دهب)", meta: "قهوة مختصة وإفطار صباحي", priceEgp: 220, lat: 28.4951, lng: 34.5136 }
+        ],
+        deliveryItems: [
+          { id: "d_sm1", cat: "market", name: "مياه معدنية وعصائر طبيعية (كرتونة / تشكيلة)", priceEgp: 95 },
+          { id: "d_sm2", cat: "market", name: "سناكس، شيبس، شوكولاتة ومخبوزات", priceEgp: 110 },
+          { id: "d_sm3", cat: "market", name: "ألبان، أجبان، فواكه طازجة وإفطار", priceEgp: 165 },
+          { id: "d_sm4", cat: "market", name: "مستلزمات عناية شخصية ومناديل وأدوات يومية", priceEgp: 140 },
+          { id: "d_ph1", cat: "pharmacy", name: "مسكنات وخافض حرارة وأدوية برد ومعدة", priceEgp: 120 },
+          { id: "d_ph2", cat: "pharmacy", name: "واقي شمس (SPF 50+) ومرطب ما بعد الشمس", priceEgp: 290 },
+          { id: "d_ph3", cat: "pharmacy", name: "حقيبة إسعافات أولية، لاصق جروح ومطهرات", priceEgp: 150 },
+          { id: "d_ph4", cat: "pharmacy", name: "فيتامينات، أملاح إماهة وقطرات عين", priceEgp: 175 }
+        ],
+        hotels: [
+          { id: "h1", name: "فندق رمسيس هيلتون (Ramses Hilton) — القاهرة", meta: "5 نجوم • إطلالة على النيل • ليلة واحدة", priceEgp: 10740, lat: 30.0505, lng: 31.2324 },
+          { id: "h2", name: "هيلتون القاهرة جراند نايل (Grand Nile)", meta: "5 نجوم • جزيرة الروضة • ليلة واحدة", priceEgp: 12950, lat: 30.0258, lng: 31.2269 },
+          { id: "h3", name: "سميراميس إنتركونتيننتال — جاردن سيتي", meta: "5 نجوم • كورنيش النيل • ليلة واحدة", priceEgp: 14920, lat: 30.0427, lng: 31.2319 },
+          { id: "h4", name: "فندق ماريوت الزمالك (Cairo Marriott)", meta: "5 نجوم • قصر تاريخي وحدائق في الزمالك • ليلة واحدة", priceEgp: 13400, lat: 30.0588, lng: 31.2229 },
+          { id: "h5", name: "فور سيزونز القاهرة نايل بلازا (Four Seasons)", meta: "5 نجوم فاخرة • جاردن سيتي • ليلة واحدة", priceEgp: 21500, lat: 30.0361, lng: 31.2294 },
+          { id: "h6", name: "سونستا سان جورج الأقصر (Sonesta St. George)", meta: "5 نجوم • كورنيش النيل الأقصر • ليلة واحدة", priceEgp: 7595, lat: 25.6872, lng: 32.6345 },
+          { id: "h7", name: "شتيجنبرجر نايل بالاس — الأقصر", meta: "5 نجوم • منتجع على النيل • ليلة واحدة", priceEgp: 8900, lat: 25.6914, lng: 32.6368 },
+          { id: "h8", name: "موفنبيك أسوان (Mövenpick Resort Aswan)", meta: "5 نجوم • جزيرة الفنتين بأسوان • ليلة واحدة", priceEgp: 8200, lat: 24.0889, lng: 32.8872 },
+          { id: "h9", name: "فندق فياجي وسط القاهرة (Viaje Cairo)", meta: "فندق بوتيك اقتصادي • وسط البلد • ليلة واحدة", priceEgp: 1900, lat: 30.0472, lng: 31.2391 }
+        ],
+        esim: [
+          { id: "e1", name: "e& Egypt Traveler 200 (10 GB + دقائق محلية)", meta: "تفعيل بالباسبور • صالحة 30 يوماً • رمز QR فوري", priceEgp: 365, extra: "passport" },
+          { id: "e2", name: "Vodafone TourSIM (15 GB + 100 دقيقة)", meta: "تغطية 4G+ في جميع المحافظات • رمز QR فوري", priceEgp: 490, extra: "passport" },
+          { id: "e3", name: "WE Tourist 300 (20 GB إنترنت)", meta: "تفعيل فوري بجواز السفر دون زيارة الفرع", priceEgp: 440, extra: "passport" },
+          { id: "e4", name: "e& Egypt Traveler 450 (40 GB + مكالمات دولية)", meta: "باقة رجال الأعمال والرحلات الطويلة", priceEgp: 690, extra: "passport" }
+        ],
+        souvenirs: [
+          { id: "s1", name: "لوحة ورق بردي فرعوني أصلية مختومة", meta: "بازار خان الخليلي المعتمد • سعر ثابت بدون فصال", priceEgp: 450, lat: 30.0477, lng: 31.2623 },
+          { id: "s2", name: "زجاجة عطر مصري مركز + قارورة كريستال يدوية", meta: "زيوت عطرية طبيعية 100% • خان الخليلي", priceEgp: 580, lat: 30.0477, lng: 31.2623 },
+          { id: "s3", name: "تمثال توت عنخ آمون بازلت منحوت يدوياً", meta: "متجر هدايا المتحف المصري الكبير", priceEgp: 820, lat: 29.9946, lng: 31.1194 },
+          { id: "s4", name: "صندوق خشب مطعّم بالصدف المصري الفاخر", meta: "صناعة يدوية من خان الخليلي • سعر ثابت", priceEgp: 520, lat: 30.0477, lng: 31.2623 }
+        ]
+      };
+
+      const PAY_METHODS = [
+        { id: "Visa", label: "💳 Visa •••• 4829", badge: "Card" },
+        { id: "Apple Pay", label: "📱 Apple Pay", badge: "NFC" },
+        { id: "Google Pay", label: "📲 Google Pay", badge: "NFC" },
+        { id: "E-Wallet", label: "👛 Vodafone Cash / InstaPay", badge: "Wallet" },
+        { id: "Wallet", label: "💰 Wanas Wallet", badge: "Balance" }
+      ];
+
+      const state = {
+        lang: localStorage.getItem("wanas_lang") || "ar",
+        currency: localStorage.getItem("wanas_curr") || "EGP",
+        userName: localStorage.getItem("wanas_user") || "مصطفى",
+        passport: localStorage.getItem("wanas_passport") || "A12345678",
+        pinEnabled: localStorage.getItem("wanas_pin_on") === "1",
+        pinCode: localStorage.getItem("wanas_pin_code") || "1234",
+        walletBalance: Number(localStorage.getItem("wanas_wallet") || 5000),
+        bookings: JSON.parse(localStorage.getItem("wanas_bookings") || "[]"),
+        cart: [],
+        selectedDeliveryIds: ["d_sm1", "d_ph1"],
+        cards: JSON.parse(localStorage.getItem("wanas_cards") || '["Visa •••• 4829"]'),
+        selectedPayMethod: localStorage.getItem("wanas_pay_method") || "Visa",
+        mapTarget: { name: "أهرامات الجيزة وأبو الهول", lat: 29.9792, lng: 31.1342 },
+        offlinePacks: JSON.parse(localStorage.getItem("wanas_offline") || '["Cairo & Giza (145 MB)","Luxor & Aswan (92 MB)"]'),
+        subTab: { mobility: "rides", explore: "landmarks", food: "restaurants" },
+        pendingItem: null,
+        currentView: "home"
+      };
+
+      function tPack() {
+        return LANG_PACK[state.lang] || LANG_PACK.ar;
+      }
+
+      function localizeItem(item) {
+        if (state.lang !== "ar" && ITEM_I18N[item.id] && ITEM_I18N[item.id][state.lang]) {
+          return {
+            name: ITEM_I18N[item.id][state.lang].name,
+            meta: ITEM_I18N[item.id][state.lang].meta
+          };
+        }
+        return { name: item.name, meta: item.meta };
+      }
+
+      function saveState() {
+        localStorage.setItem("wanas_lang", state.lang);
+        localStorage.setItem("wanas_curr", state.currency);
+        localStorage.setItem("wanas_user", state.userName);
+        localStorage.setItem("wanas_passport", state.passport);
+        localStorage.setItem("wanas_pin_on", state.pinEnabled ? "1" : "0");
+        localStorage.setItem("wanas_pin_code", state.pinCode);
+        localStorage.setItem("wanas_wallet", String(state.walletBalance));
+        localStorage.setItem("wanas_bookings", JSON.stringify(state.bookings));
+        localStorage.setItem("wanas_cards", JSON.stringify(state.cards));
+        localStorage.setItem("wanas_pay_method", state.selectedPayMethod);
+        localStorage.setItem("wanas_offline", JSON.stringify(state.offlinePacks));
+      }
+
+      function formatPrice(egp) {
+        return state.currency === "USD" ? `$${(egp / EXCHANGE_RATE).toFixed(2)}` : `${egp.toLocaleString()} ج.م`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function applyLanguage() {
+        const t = tPack();
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+        document.getElementById("lang-select").value = state.lang;
+        document.getElementById("currency-btn").textContent = state.currency;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (t[k]) el.textContent = t[k];
+        });
+        document.getElementById("bookings-badge").textContent = state.bookings.length;
+      }
+
+      function setActiveNav(navKey) {
+        document.querySelectorAll(".nav-item").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-nav") === navKey);
+        });
+      }
+
+      function renderPayButtons(containerId) {
+        const t = tPack();
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        box.innerHTML = PAY_METHODS.map((m) => {
+          const active = state.selectedPayMethod === m.id;
+          return `
+            <button type="button" class="pay-choice-btn ${active ? "active" : ""}" data-select-pay="${m.id}">
+              <span>${m.label}</span>
+              <span>${active ? "✓" : m.badge}</span>
+            </button>`;
+        }).join("");
+        const noteEl = document.getElementById("modal-pay-note");
+        if (noteEl) {
+          noteEl.textContent = `${state.selectedPayMethod}: ${(t.payDesc && t.payDesc[state.selectedPayMethod]) || ""}`;
+        }
+      }
+
+      function renderHome(filterText = "") {
+        state.currentView = "home";
+        setActiveNav("home");
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        const list = SERVICE_KEYS.map((key) => ({
+          id: key,
+          title: (t.srv[key] && t.srv[key][0]) || key,
+          desc: (t.srv[key] && t.srv[key][1]) || ""
+        })).filter((s) => s.title.toLowerCase().includes(filterText.toLowerCase()) || s.desc.toLowerCase().includes(filterText.toLowerCase()));
+
+        main.innerHTML = `
+          <div class="welcome-card">
+            <div class="welcome-row">
+              <div>
+                <div class="welcome-name">${t.welcome(state.userName)}</div>
+                <div class="welcome-sub">${t.sub}</div>
+              </div>
+              <button class="btn-secondary" data-nav="wallet">${t.wallet}</button>
+            </div>
+            <input type="text" id="home-search" class="search-input" value="${filterText}" placeholder="${t.search}" />
+            <div class="quick-strip">
+              <button class="quick-chip" data-nav="translator"><span>${t.quickTrans}</span></button>
+              <button class="quick-chip" data-nav="maps"><span>${t.quickMaps}</span></button>
+              <button class="quick-chip gold" data-nav="esim"><span>${t.quickEsim}</span></button>
+            </div>
+          </div>
+          <div class="section-head"><span class="section-title">${t.services}</span></div>
+          <div class="services-grid">
+            ${list.map((s) => `
+              <button class="service-tile" data-nav="${s.id}">
+                <div class="tile-icon">${ICONS[s.id] || ""}</div>
+                <div class="tile-title">${s.title}</div>
+                <div class="tile-desc">${s.desc}</div>
+              </button>`).join("")}
+          </div>
+        `;
+        const box = document.getElementById("home-search");
+        if (box) {
+          box.addEventListener("input", (e) => renderHome(e.target.value));
+          if (filterText) { box.focus(); box.setSelectionRange(filterText.length, filterText.length); }
+        }
+      }
+
+      function renderItemCard(item, catKey) {
+        const t = tPack();
+        const loc = localizeItem(item);
+        return `
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="card-title">${loc.name}</div>
+                <div class="card-meta">${loc.meta}</div>
+              </div>
+              <span class="price-badge">${formatPrice(item.priceEgp)}</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" data-book-cat="${catKey}" data-book-id="${item.id}">${t.book}</button>
+              ${item.lat ? `<button class="btn-secondary" data-map-name="${loc.name}" data-map-lat="${item.lat}" data-map-lng="${item.lng}">${t.showMap}</button>` : ""}
+            </div>
+          </div>`;
+      }
+
+      function renderMobility() {
+        state.currentView = "mobility";
+        const t = tPack();
+        const tab = state.subTab.mobility;
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv.mobility[0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="sub-tabs">
+            <button class="sub-tab-btn ${tab === "rides" ? "active" : ""}" data-subtab="mobility:rides">${t.tabs.rides}</button>
+            <button class="sub-tab-btn ${tab === "trains" ? "active" : ""}" data-subtab="mobility:trains">${t.tabs.trains}</button>
+            <button class="sub-tab-btn ${tab === "cars" ? "active" : ""}" data-subtab="mobility:cars">${t.tabs.cars}</button>
+          </div>
+          ${tab === "rides" ? `
+            <div class="card">
+              <div class="field-group"><label class="field-label">${t.pickupLabel}</label><input id="ride-from" class="field-input" value="${t.pickupDefault}" /></div>
+              <div class="field-group"><label class="field-label">${t.dropoffLabel}</label><input id="ride-to" class="field-input" value="${t.dropoffDefault}" /></div>
+            </div>` : ""}
+          ${(DATA[tab] || []).map((i) => renderItemCard(i, tab)).join("")}
+        `;
+      }
+
+      function renderExplore() {
+        state.currentView = "explore";
+        const t = tPack();
+        const tab = state.subTab.explore;
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv.explore[0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="sub-tabs two">
+            <button class="sub-tab-btn ${tab === "landmarks" ? "active" : ""}" data-subtab="explore:landmarks">${t.tabs.landmarks}</button>
+            <button class="sub-tab-btn ${tab === "tours" ? "active" : ""}" data-subtab="explore:tours">${t.tabs.tours}</button>
+          </div>
+          ${(DATA[tab] || []).map((i) => renderItemCard(i, tab)).join("")}
+        `;
+      }
+
+      function renderFood() {
+        state.currentView = "food";
+        const t = tPack();
+        const tab = state.subTab.food;
+        const cartTotal = state.cart.reduce((s, c) => s + c.priceEgp, 0);
+        const selectedDeliv = DATA.deliveryItems.filter((d) => state.selectedDeliveryIds.includes(d.id));
+        const delivTotal = 75 + selectedDeliv.reduce((s, d) => s + d.priceEgp, 0);
+
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv.food[0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="sub-tabs two">
+            <button class="sub-tab-btn ${tab === "restaurants" ? "active" : ""}" data-subtab="food:restaurants">${t.tabs.restaurants}</button>
+            <button class="sub-tab-btn ${tab === "delivery" ? "active" : ""}" data-subtab="food:delivery">${t.tabs.delivery}</button>
+          </div>
+          ${tab === "restaurants" ? `
+            ${state.cart.length > 0 ? `
+              <div class="card" style="background:#EEF7F7;border-color:var(--teal);">
+                <div class="card-row">
+                  <div class="card-title">🛒 ${t.cartTitle} (${state.cart.length})</div>
+                  <span class="price-badge">${formatPrice(cartTotal)}</span>
+                </div>
+                <div class="card-meta">${state.cart.map((c) => localizeItem(c).name).join(" + ")}</div>
+                <div class="btn-row">
+                  <button class="btn-primary" data-custom-book="${t.cartTitle} (${state.cart.length})" data-custom-price="${cartTotal}">${t.book}</button>
+                  <button class="btn-secondary" data-action="clear-cart">${t.clearCart}</button>
+                </div>
+              </div>` : ""}
+            ${DATA.restaurants.map((r) => {
+              const loc = localizeItem(r);
+              return `
+                <div class="card">
+                  <div class="card-row">
+                    <div>
+                      <div class="card-title">${loc.name}</div>
+                      <div class="card-meta">${loc.meta}</div>
+                    </div>
+                    <span class="price-badge">${formatPrice(r.priceEgp)}</span>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn-primary" data-add-cart="${r.id}">+ ${t.book}</button>
+                    <button class="btn-secondary" data-map-name="${loc.name}" data-map-lat="${r.lat}" data-map-lng="${r.lng}">${t.showMap}</button>
+                  </div>
+                </div>`;
+            }).join("")}
+          ` : `
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <div class="card-title">${t.courierTitle}</div>
+                  <div class="card-meta">${t.courierFeeLabel}: ${formatPrice(75)}</div>
+                </div>
+                <span class="price-badge">${formatPrice(delivTotal)}</span>
+              </div>
+              ${DATA.deliveryItems.map((d) => {
+                const isChecked = state.selectedDeliveryIds.includes(d.id);
+                const loc = localizeItem(d);
+                return `
+                  <button type="button" class="check-item ${isChecked ? "checked" : ""}" data-toggle-deliv="${d.id}">
+                    <span>${isChecked ? "☑" : "☐"} [${d.cat.toUpperCase()}] ${loc.name}</span>
+                    <span>${formatPrice(d.priceEgp)}</span>
+                  </button>`;
+              }).join("")}
+              <div class="field-group" style="margin-top:6px;">
+                <label class="field-label">${t.hotelNotesLabel}</label>
+                <input id="deliv-notes" class="field-input" placeholder="${t.hotelNotesPh}" />
+              </div>
+              <button class="btn-primary" data-action="order-courier">${t.book} (${formatPrice(delivTotal)})</button>
+            </div>
+          `}
+        `;
+      }
+
+      function renderSimpleCatalog(catKey) {
+        state.currentView = catKey;
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv[catKey][0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          ${(DATA[catKey] || []).map((i) => renderItemCard(i, catKey)).join("")}
+        `;
+      }
+
+      function renderTranslator() {
+        state.currentView = "translator";
+        setActiveNav("translator");
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv.translator[0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="card">
+            <div class="card-title">🎙️ ${t.aiTransTitle}</div>
+            <textarea id="trans-input" class="field-input" rows="2" placeholder="${t.aiTransPh}"></textarea>
+            <div class="btn-row">
+              <button class="btn-primary" data-action="run-translate">${t.aiTransBtn}</button>
+              <button class="btn-secondary" data-action="voice-sim">🎙️ ${t.voiceSimBtn}</button>
+            </div>
+            <div id="trans-output" style="background:var(--sand);padding:10px;border-radius:10px;font-size:13px;font-weight:700;color:var(--teal-dark);">...</div>
+          </div>
+          <div class="card" style="border-color:var(--gold);">
+            <div class="card-row">
+              <div>
+                <div class="card-title">👤 ${t.interpTitle}</div>
+                <div class="card-meta">${t.interpSub}</div>
+              </div>
+              <span class="price-badge">${formatPrice(950)}</span>
+            </div>
+            <input id="interp-city" class="field-input" placeholder="${t.interpCityPh}" value="${t.interpSub.split(",")[0]}" />
+            <button class="btn-gold" data-action="book-interpreter">${t.book} (${formatPrice(950)})</button>
+          </div>
+        `;
+      }
+
+      function renderMaps() {
+        state.currentView = "maps";
+        setActiveNav("maps");
+        const t = tPack();
+        const { name, lat, lng } = state.mapTarget;
+        const mapUrl = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+        const externalUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.mapTitle}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="tabs-row">
+            <button class="tab-pill" data-map-name="Giza Pyramids" data-map-lat="29.9792" data-map-lng="31.1342">${t.tabs.landmarks}</button>
+            <button class="tab-pill" data-map-name="Cairo Marriott Hotel" data-map-lat="30.0588" data-map-lng="31.2229">${t.srv.hotels[0]}</button>
+            <button class="tab-pill" data-map-name="Abou El Sid - Zamalek" data-map-lat="30.0609" data-map-lng="31.2197">${t.tabs.restaurants}</button>
+            <button class="tab-pill" data-map-name="El Fishawy Cafe - Khan El Khalili" data-map-lat="30.0477" data-map-lng="31.2623">${t.srv.souvenirs[0]}</button>
+          </div>
+          <div class="card">
+            <div class="card-title">📍 ${name}</div>
+            <iframe class="map-frame" src="${mapUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a href="${externalUrl}" target="_blank" rel="noopener" class="btn-primary" style="text-align:center;text-decoration:none;">${t.openGmaps}</a>
+          </div>
+          <div class="card">
+            <div class="card-title">${t.offlineTitle}</div>
+            <div class="card-meta">${t.offlineSub}</div>
+            ${state.offlinePacks.map((p) => `<div style="font-size:12.5px;font-weight:700;color:var(--success);">✓ ${p}</div>`).join("")}
+            <button class="btn-secondary" data-action="add-offline-pack">${t.addOfflineBtn}</button>
+          </div>
+        `;
+      }
+
+      function renderWallet() {
+        state.currentView = "wallet";
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.srv.wallet[0]}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="card" style="background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;">
+            <div style="font-size:12px;opacity:0.85;">${t.walletBalLabel}</div>
+            <div style="font-size:24px;font-weight:900;">${formatPrice(state.walletBalance)}</div>
+            <button class="btn-gold" data-action="topup-wallet">${t.topupBtn}</button>
+          </div>
+          <div class="card">
+            <div class="card-title">${t.linkedCardsLabel}</div>
+            <div id="wallet-pay-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            ${state.cards.map((c) => `<div class="card-meta" style="font-weight:700;color:var(--success);">✓ ${c}</div>`).join("")}
+            <div class="card-meta">✓ ${t.nfcInfo}</div>
+            <div class="card-meta">✓ ${t.ewalletInfo}</div>
+            <div class="btn-row" style="margin-top:6px;">
+              <input id="new-card-num" class="field-input" placeholder="${t.last4Ph}" maxlength="4" style="flex:1;" />
+              <button class="btn-primary" style="flex:none;" data-action="add-visa">${t.linkVisaBtn}</button>
+            </div>
+          </div>
+        `;
+        renderPayButtons("wallet-pay-list");
+      }
+
+      function renderBookings() {
+        state.currentView = "bookings";
+        setActiveNav("bookings");
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.navBookings} (${state.bookings.length})</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          ${state.bookings.length === 0 ? `<div class="card"><div class="card-meta">${t.noBookings}</div></div>` :
+            state.bookings.slice().reverse().map((b) => `
+              <div class="card">
+                <div class="card-row">
+                  <div class="card-title">${b.title}</div>
+                  <span class="price-badge">${formatPrice(b.priceEgp)}</span>
+                </div>
+                <div class="card-meta">${t.paymentMethodPrefix}: ${b.method} • ${b.date}</div>
+                ${b.note ? `<div class="qr-box">${b.note}</div>` : ""}
+              </div>`).join("")}
+        `;
+      }
+
+      function renderAccount() {
+        state.currentView = "account";
+        setActiveNav("account");
+        const t = tPack();
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+          <div class="section-head">
+            <span class="section-title">${t.navAccount}</span>
+            <button class="back-btn" data-nav="home">${t.back}</button>
+          </div>
+          <div class="card">
+            <div class="field-group">
+              <label class="field-label">${t.usernameLabel}</label>
+              <input type="text" id="acc-username" class="field-input" value="${state.userName}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">${t.passportLabel}</label>
+              <input type="text" id="acc-passport" class="field-input" value="${state.passport}" />
+            </div>
+            <button class="btn-primary" data-action="save-account">${t.saveBtn}</button>
+          </div>
+          <div class="card">
+            <div class="card-title">${state.pinEnabled ? t.pinStatusOn : t.pinStatusOff} (${state.pinCode})</div>
+            <div class="btn-row">
+              <button class="btn-secondary" data-action="toggle-pin">${state.pinEnabled ? t.togglePinOff : t.togglePinOn}</button>
+              <button class="btn-secondary" data-action="lock-now">${t.lockNowBtn}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function openBookingModal(title, priceEgp, extraType = "") {
+        const t = tPack();
+        state.pendingItem = { title, priceEgp, extraType };
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-details").textContent = formatPrice(priceEgp);
+        const extraBox = document.getElementById("modal-extra-fields");
+        if (extraType === "passport") {
+          extraBox.innerHTML = `<div class="field-group"><label class="field-label">${t.passportLabel}</label><input type="text" id="modal-passport" class="field-input" value="${state.passport}" /></div>`;
+        } else if (extraType === "passport_license") {
+          extraBox.innerHTML = `
+            <div class="field-group"><label class="field-label">${t.passportLabel}</label><input type="text" id="modal-passport" class="field-input" value="${state.passport}" /></div>
+            <div class="field-group" style="margin-top:6px;"><label class="field-label">${t.licenseLabel}</label><input type="text" id="modal-license" class="field-input" value="IDP-994821" /></div>`;
+        } else {
+          extraBox.innerHTML = "";
+        }
+        renderPayButtons("modal-pay-list");
+        document.getElementById("pay-modal").classList.add("open");
+      }
+
+      function navigate(dest) {
+        if (dest === "home") renderHome();
+        else if (dest === "mobility") renderMobility();
+        else if (dest === "explore") renderExplore();
+        else if (dest === "food") renderFood();
+        else if (dest === "hotels" || dest === "esim" || dest === "souvenirs") renderSimpleCatalog(dest);
+        else if (dest === "translator") renderTranslator();
+        else if (dest === "maps") renderMaps();
+        else if (dest === "wallet") renderWallet();
+        else if (dest === "bookings") renderBookings();
+        else if (dest === "account") renderAccount();
+      }
+
+      document.body.addEventListener("click", (e) => {
+        const navBtn = e.target.closest("[data-nav]");
+        if (navBtn) { navigate(navBtn.getAttribute("data-nav")); return; }
+
+        const subBtn = e.target.closest("[data-subtab]");
+        if (subBtn) {
+          const [sec, tab] = subBtn.getAttribute("data-subtab").split(":");
+          state.subTab[sec] = tab;
+          navigate(sec);
+          return;
+        }
+
+        const delivToggle = e.target.closest("[data-toggle-deliv]");
+        if (delivToggle) {
+          const id = delivToggle.getAttribute("data-toggle-deliv");
+          if (state.selectedDeliveryIds.includes(id)) {
+            state.selectedDeliveryIds = state.selectedDeliveryIds.filter((x) => x !== id);
+          } else {
+            state.selectedDeliveryIds.push(id);
+          }
+          renderFood();
+          return;
+        }
+
+        const addCart = e.target.closest("[data-add-cart]");
+        if (addCart) {
+          const id = addCart.getAttribute("data-add-cart");
+          const item = DATA.restaurants.find((r) => r.id === id);
+          if (item) { state.cart.push(item); renderFood(); showToast(`+ ${localizeItem(item).name}`); }
+          return;
+        }
+
+        const bookBtn = e.target.closest("[data-book-cat]");
+        if (bookBtn) {
+          const cat = bookBtn.getAttribute("data-book-cat");
+          const id = bookBtn.getAttribute("data-book-id");
+          const item = (DATA[cat] || []).find((i) => i.id === id);
+          if (item) openBookingModal(localizeItem(item).name, item.priceEgp, item.extra || "");
+          return;
+        }
+
+        const customBook = e.target.closest("[data-custom-book]");
+        if (customBook) {
+          openBookingModal(customBook.getAttribute("data-custom-book"), Number(customBook.getAttribute("data-custom-price")));
+          return;
+        }
+
+        const payChoice = e.target.closest("[data-select-pay]");
+        if (payChoice) {
+          state.selectedPayMethod = payChoice.getAttribute("data-select-pay");
+          saveState();
+          renderPayButtons("modal-pay-list");
+          renderPayButtons("wallet-pay-list");
+          showToast(state.selectedPayMethod);
+          return;
+        }
+
+        const mapBtn = e.target.closest("[data-map-lat]");
+        if (mapBtn) {
+          state.mapTarget = {
+            name: mapBtn.getAttribute("data-map-name"),
+            lat: Number(mapBtn.getAttribute("data-map-lat")),
+            lng: Number(mapBtn.getAttribute("data-map-lng"))
+          };
+          renderMaps();
+          return;
+        }
+
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        const act = actionBtn.getAttribute("data-action");
+        const t = tPack();
+
+        if (act === "toggle-currency") {
+          state.currency = state.currency === "EGP" ? "USD" : "EGP";
+          saveState(); applyLanguage(); navigate(state.currentView);
+        } else if (act === "sos") {
+          showToast(t.sosToast);
+        } else if (act === "close-modal") {
+          document.getElementById("pay-modal").classList.remove("open");
+        } else if (act === "clear-cart") {
+          state.cart = []; renderFood();
+        } else if (act === "order-courier") {
+          const chosen = DATA.deliveryItems.filter((d) => state.selectedDeliveryIds.includes(d.id));
+          const notes = document.getElementById("deliv-notes")?.value.trim() || "";
+          const total = 75 + chosen.reduce((s, d) => s + d.priceEgp, 0);
+          const names = chosen.map((d) => localizeItem(d).name).join(" + ") || t.courierTitle;
+          openBookingModal(`${names}${notes ? " (" + notes + ")" : ""}`, total);
+        } else if (act === "book-interpreter") {
+          const city = document.getElementById("interp-city")?.value.trim() || t.interpSub.split(",")[0];
+          openBookingModal(`${t.interpTitle} (${city})`, 950);
+        } else if (act === "confirm-payment" && state.pendingItem) {
+          let note = "";
+          if (state.pendingItem.extraType === "passport") {
+            const p = document.getElementById("modal-passport")?.value || state.passport;
+            note = `███ QR eSIM ███\n${t.passportLabel}: ${p} | Code: WNS-${Math.floor(100000 + Math.random() * 900000)}`;
+          } else if (state.pendingItem.extraType === "passport_license") {
+            const p = document.getElementById("modal-passport")?.value || state.passport;
+            const l = document.getElementById("modal-license")?.value || "";
+            note = `${t.passportLabel}: ${p} | ${t.licenseLabel}: ${l}`;
+          }
+          if (state.selectedPayMethod === "Wallet") {
+            state.walletBalance = Math.max(0, state.walletBalance - state.pendingItem.priceEgp);
+          }
+          state.bookings.push({
+            title: state.pendingItem.title,
+            priceEgp: state.pendingItem.priceEgp,
+            method: state.selectedPayMethod,
+            note,
+            date: new Date().toLocaleDateString()
+          });
+          if (state.pendingItem.title.includes(t.cartTitle)) state.cart = [];
+          saveState(); applyLanguage();
+          document.getElementById("pay-modal").classList.remove("open");
+          showToast(t.paidToast);
+          renderBookings();
+        } else if (act === "run-translate") {
+          const txt = document.getElementById("trans-input")?.value.trim();
+          const out = document.getElementById("trans-output");
+          if (!txt) return;
+          const isArabic = /[\u0600-\u06FF]/.test(txt);
+          out.textContent = isArabic
+            ? `AI (${state.lang.toUpperCase()}): "${txt}"`
+            : `الترجمة بالمصرية: "${txt}"`;
+        } else if (act === "voice-sim") {
+          document.getElementById("trans-input").value = "لو سمحت عايز أروح المتحف المصري الكبير";
+          document.getElementById("trans-output").textContent = 'AI: "Grand Egyptian Museum (GEM)"';
+        } else if (act === "add-offline-pack") {
+          const packName = "Red Sea & Sinai (110 MB)";
+          if (!state.offlinePacks.includes(packName)) {
+            state.offlinePacks.push(packName);
+            saveState(); renderMaps(); showToast(t.savedToast);
+          }
+        } else if (act === "topup-wallet") {
+          state.walletBalance += 1000; saveState(); renderWallet(); showToast(t.topupBtn);
+        } else if (act === "add-visa") {
+          const digits = document.getElementById("new-card-num")?.value.trim();
+          if (digits && digits.length === 4) {
+            state.cards.push(`Visa •••• ${digits}`);
+            saveState(); renderWallet(); showToast(`Visa •••• ${digits}`);
+          }
+        } else if (act === "save-account") {
+          const newName = document.getElementById("acc-username")?.value.trim();
+          const newPass = document.getElementById("acc-passport")?.value.trim();
+          if (newName) state.userName = newName;
+          if (newPass) state.passport = newPass;
+          saveState(); showToast(t.savedToast); renderHome();
+        } else if (act === "toggle-pin") {
+          state.pinEnabled = !state.pinEnabled; saveState(); renderAccount();
+          showToast(state.pinEnabled ? t.pinStatusOn : t.pinStatusOff);
+        } else if (act === "lock-now") {
+          document.getElementById("pin-screen").classList.add("open");
+        } else if (act === "unlock-pin") {
+          const entered = document.getElementById("pin-input")?.value;
+          if (entered === state.pinCode) {
+            document.getElementById("pin-screen").classList.remove("open");
+            document.getElementById("pin-input").value = "";
+          } else { showToast(t.wrongPin); }
+        }
+      });
+
+      document.getElementById("lang-select").addEventListener("change", (e) => {
+        state.lang = e.target.value;
+        saveState(); applyLanguage(); navigate(state.currentView);
+      });
+
+      applyLanguage();
+      renderHome();
+      if (state.pinEnabled) document.getElementById("pin-screen").classList.add("open");
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

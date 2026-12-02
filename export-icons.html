@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تصدير أيقونات ونس Wanas</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; background: #111818; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 30px; }
+    .row { display: flex; gap: 12px; }
+    button { background: #D4A338; color: #092728; border: none; padding: 12px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .preview { display: flex; gap: 20px; align-items: center; background: #1c2828; padding: 20px; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <h2>تصدير أيقونات تطبيق Wanas | ونس</h2>
+  <div class="preview">
+    <img id="svg-preview" src="./icon.svg" width="128" height="128" alt="Wanas Icon" />
+  </div>
+  <div class="row">
+    <button onclick="downloadIcon(192, 'icon-192.png')">تحميل icon-192.png</button>
+    <button onclick="downloadIcon(512, 'icon-512.png')">تحميل icon-512.png</button>
+  </div>
+
+  <script>
+    function downloadIcon(size, filename) {
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      img.src = './icon.svg';
+    }
+  </script>
+</body>
+</html>
